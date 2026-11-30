@@ -1,0 +1,269 @@
+"use client";
+
+import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import confetti from "canvas-confetti";
+
+interface BalloonsScreenProps {
+  heading: string;
+  words: [string, string, string, string];
+  primaryColor: string;
+  secondaryColor: string;
+  onContinue: () => void;
+}
+
+const BALLOON_STYLES = [
+  {
+    id: 0,
+    label: "Blue balloon",
+    body: "#93c5fd",
+    highlight: "#dbeafe",
+    shade: "#60a5fa",
+    xFloat: [0, -5, 0],
+    yFloat: [0, -10, 0],
+    duration: 3.4,
+  },
+  {
+    id: 1,
+    label: "Pink balloon",
+    body: "#f9a8d4",
+    highlight: "#fce7f3",
+    shade: "#f472b6",
+    xFloat: [0, 5, 0],
+    yFloat: [0, -13, 0],
+    duration: 3.9,
+  },
+  {
+    id: 2,
+    label: "Green balloon",
+    body: "#86efac",
+    highlight: "#dcfce7",
+    shade: "#4ade80",
+    xFloat: [0, -4, 0],
+    yFloat: [0, -11, 0],
+    duration: 3.6,
+  },
+  {
+    id: 3,
+    label: "Lavender balloon",
+    body: "#d8b4fe",
+    highlight: "#f3e8ff",
+    shade: "#c084fc",
+    xFloat: [0, 6, 0],
+    yFloat: [0, -12, 0],
+    duration: 4.1,
+  },
+];
+
+export default function BalloonsScreen({
+  heading,
+  words,
+  primaryColor,
+  secondaryColor,
+  onContinue,
+}: BalloonsScreenProps) {
+  const [popped, setPopped] = useState<boolean[]>([false, false, false, false]);
+
+  const poppedCount = popped.filter(Boolean).length;
+  const allPopped = poppedCount === 4;
+
+  const handlePop = (idx: number, e: React.MouseEvent<HTMLButtonElement>) => {
+    if (popped[idx]) return;
+
+    setPopped((prev) => {
+      const next = [...prev];
+      next[idx] = true;
+      return next;
+    });
+
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = (rect.left + rect.width / 2) / window.innerWidth;
+    const y = (rect.top + rect.height / 2) / window.innerHeight;
+
+    confetti({
+      particleCount: 28,
+      spread: 55,
+      startVelocity: 24,
+      origin: { x, y },
+      colors: [
+        BALLOON_STYLES[idx].body,
+        BALLOON_STYLES[idx].highlight,
+        "#fde047",
+        "#ffffff",
+      ],
+    });
+  };
+
+  return (
+    <div className="relative flex flex-1 min-h-[100dvh] sm:min-h-[calc(100dvh-2rem)] flex-col items-center justify-between px-6 pt-20 pb-10 text-center">
+      {/* Header + Progress Badge */}
+      <div className="w-full space-y-2">
+        <div className="flex justify-end">
+          <span
+            className="rounded-full border border-white/80 bg-white/75 px-3.5 py-1 text-xs font-bold shadow-xs backdrop-blur-md"
+            style={{ color: primaryColor }}
+          >
+            {poppedCount}/4 Popped 🎈
+          </span>
+        </div>
+
+        <motion.h1
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="font-dancing text-4xl leading-snug sm:text-5xl"
+          style={{ color: primaryColor }}
+        >
+          {heading}
+        </motion.h1>
+        <p className="text-sm font-medium text-rose-500/85">
+          {allPopped
+            ? "Every word is true 💕"
+            : "Tap each balloon to reveal a hidden message"}
+        </p>
+      </div>
+
+      {/* 4 Balloons Grid */}
+      <div className="my-4 grid w-full max-w-[340px] grid-cols-2 gap-x-4 gap-y-5">
+        {BALLOON_STYLES.map((b, idx) => {
+          const isPopped = popped[idx];
+          const word = words[idx] || "";
+
+          return (
+            <div
+              key={b.id}
+              className="relative flex h-44 flex-col items-center justify-center"
+            >
+              <AnimatePresence mode="wait">
+                {!isPopped ? (
+                  <motion.button
+                    key="balloon"
+                    type="button"
+                    aria-label={`Pop ${b.label}`}
+                    onClick={(e) => handlePop(idx, e)}
+                    animate={{
+                      y: b.yFloat,
+                      x: b.xFloat,
+                    }}
+                    transition={{
+                      duration: b.duration,
+                      repeat: Infinity,
+                      ease: "easeInOut",
+                    }}
+                    whileHover={{ scale: 1.06 }}
+                    whileTap={{ scale: 1.18 }}
+                    exit={{
+                      scale: [1, 1.35, 0],
+                      opacity: [1, 0.8, 0],
+                      transition: { duration: 0.28 },
+                    }}
+                    className="group relative flex cursor-pointer flex-col items-center focus:outline-none"
+                  >
+                    <svg
+                      viewBox="0 0 110 155"
+                      className="h-40 w-28 drop-shadow-md transition-transform"
+                    >
+                      <defs>
+                        <radialGradient
+                          id={`balloonGrad-${b.id}`}
+                          cx="35%"
+                          cy="30%"
+                          r="68%"
+                        >
+                          <stop offset="0%" stopColor={b.highlight} />
+                          <stop offset="55%" stopColor={b.body} />
+                          <stop offset="100%" stopColor={b.shade} />
+                        </radialGradient>
+                      </defs>
+
+                      {/* Balloon body */}
+                      <path
+                        d="M55 8 C82 8 98 29 98 56 C98 85 75 106 55 112 C35 106 12 85 12 56 C12 29 28 8 55 8 Z"
+                        fill={`url(#balloonGrad-${b.id})`}
+                      />
+                      {/* Glossy watercolor highlight */}
+                      <ellipse
+                        cx="36"
+                        cy="36"
+                        rx="11"
+                        ry="18"
+                        transform="rotate(-22 36 36)"
+                        fill="white"
+                        opacity="0.52"
+                      />
+                      <circle cx="29" cy="57" r="3.5" fill="white" opacity="0.45" />
+                      {/* Knot */}
+                      <polygon
+                        points="50,111 60,111 55,118"
+                        fill={b.shade}
+                      />
+                      {/* Curled ribbon */}
+                      <path
+                        d="M55 118 Q44 128 57 136 Q67 143 52 152"
+                        fill="none"
+                        stroke={b.shade}
+                        strokeWidth="2.3"
+                        strokeLinecap="round"
+                      />
+                    </svg>
+                  </motion.button>
+                ) : (
+                  <motion.div
+                    key="revealed-word"
+                    initial={{ scale: 0.4, opacity: 0, rotate: -6 }}
+                    animate={{ scale: 1, opacity: 1, rotate: 0 }}
+                    transition={{ type: "spring", stiffness: 280, damping: 16 }}
+                    className="flex flex-col items-center justify-center rounded-3xl border border-white/90 bg-white/75 px-5 py-4 shadow-md backdrop-blur-md"
+                  >
+                    <span
+                      className="font-dancing text-3xl sm:text-4xl"
+                      style={{ color: primaryColor }}
+                    >
+                      {word}
+                    </span>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
+          );
+        })}
+      </div>
+
+      {/* Combined sentence + Continue CTA */}
+      <div className="w-full min-h-[110px] flex flex-col items-center justify-end">
+        <AnimatePresence>
+          {allPopped && (
+            <motion.div
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45 }}
+              className="w-full space-y-4"
+            >
+              <div className="rounded-3xl border border-white/90 bg-white/80 px-5 py-3 shadow-sm backdrop-blur-md">
+                <p
+                  className="font-dancing text-2xl sm:text-3xl"
+                  style={{ color: primaryColor }}
+                >
+                  &ldquo;{words.join(" ")}&rdquo; 💖
+                </p>
+              </div>
+
+              <motion.button
+                type="button"
+                whileHover={{ scale: 1.03 }}
+                whileTap={{ scale: 0.95 }}
+                onClick={onContinue}
+                className="w-full max-w-[260px] rounded-full px-8 py-3.5 text-base font-bold text-white shadow-lg"
+                style={{
+                  background: `linear-gradient(135deg, ${primaryColor}, ${secondaryColor})`,
+                  boxShadow: `0 10px 24px -6px ${primaryColor}70`,
+                }}
+              >
+                Continue →
+              </motion.button>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
+    </div>
+  );
+}
