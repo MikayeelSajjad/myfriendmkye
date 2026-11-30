@@ -41,49 +41,49 @@ export default function LetterFinaleTab({
 
   return (
     <div className="space-y-8">
-      {/* Screen 7 — Heart Letter */}
+      {/* Screen 7 — Scroll / Letter */}
       <section className="space-y-4">
         <div>
-          <h2 className="text-base font-bold text-rose-900">
-            Screen 7 — Heart Letter
+          <h2 className="text-base font-bold text-slate-100">
+            Screen 7 — Birthday Scroll
           </h2>
-          <p className="text-xs text-rose-500/80">
-            Typed out smoothly inside the stationery card after opening the envelope.
+          <p className="text-xs text-slate-400">
+            Typed out smoothly inside the dark scroll card after unsealing the envelope.
           </p>
         </div>
 
         <div className="grid gap-4 sm:grid-cols-2">
-          <FieldGroup label="Envelope Heading">
+          <FieldGroup label="Scroll Heading">
             <TextInput
               value={letter.heading}
               onValueChange={(v) => updateLetter("heading", v)}
-              placeholder="A Letter For You 💌"
+              placeholder="A Scroll For You 📜"
             />
           </FieldGroup>
 
-          <FieldGroup label="Envelope Tap Hint">
+          <FieldGroup label="Seal Tap Hint">
             <TextInput
               value={letter.tapHint}
               onValueChange={(v) => updateLetter("tapHint", v)}
-              placeholder="Tap to open"
+              placeholder="Tap the seal to unseal"
             />
           </FieldGroup>
         </div>
 
-        <FieldGroup label="Letter Greeting">
+        <FieldGroup label="Greeting">
           <TextInput
             value={letter.greeting}
             onValueChange={(v) => updateLetter("greeting", v)}
-            placeholder="My Dearest Love,"
+            placeholder="Yo Bro,"
           />
         </FieldGroup>
 
-        <FieldGroup label="Letter Body (Multi-paragraph)">
+        <FieldGroup label="Message Body (Multi-paragraph)">
           <TextAreaInput
             rows={8}
             value={letter.body}
             onValueChange={(v) => updateLetter("body", v)}
-            placeholder="Write your heartfelt message..."
+            placeholder="Write your message..."
           />
         </FieldGroup>
 
@@ -92,7 +92,7 @@ export default function LetterFinaleTab({
             <TextInput
               value={letter.signature}
               onValueChange={(v) => updateLetter("signature", v)}
-              placeholder="Forever & Always Yours ❤️"
+              placeholder="Your Day-One Nakama 🤜🤛"
             />
           </FieldGroup>
 
@@ -109,55 +109,55 @@ export default function LetterFinaleTab({
               onChange={(e) =>
                 updateLetter("typingSpeed", Number(e.target.value))
               }
-              className="mt-2 h-2 w-full cursor-pointer accent-pink-500"
+              className="mt-2 h-2 w-full cursor-pointer accent-cyan-400"
             />
           </FieldGroup>
         </div>
       </section>
 
-      {/* Screen 8 — Gift Box Finale */}
-      <section className="space-y-4 border-t border-rose-100 pt-6">
+      {/* Screen 8 — Final Loot Crate */}
+      <section className="space-y-4 border-t border-slate-800 pt-6">
         <div>
-          <h2 className="text-base font-bold text-rose-900">
-            Screen 8 — Gift Box Finale
+          <h2 className="text-base font-bold text-slate-100">
+            Screen 8 — Final Drop Crate
           </h2>
-          <p className="text-xs text-rose-500/80">
-            Revealed after tapping the bouncing gift box.
+          <p className="text-xs text-slate-400">
+            Revealed after tapping the bouncing cyber mystery crate.
           </p>
         </div>
 
         <div className="grid gap-4 sm:grid-cols-2">
-          <FieldGroup label="Gift Screen Heading">
+          <FieldGroup label="Drop Screen Heading">
             <TextInput
               value={finale.heading}
               onValueChange={(v) => updateFinale("heading", v)}
-              placeholder="One Last Surprise… 🎁"
+              placeholder="Final Drop… 🎁"
             />
           </FieldGroup>
 
-          <FieldGroup label="Gift Tap Hint">
+          <FieldGroup label="Crate Tap Hint">
             <TextInput
               value={finale.tapHint}
               onValueChange={(v) => updateFinale("tapHint", v)}
-              placeholder="Tap to reveal"
+              placeholder="Tap to unbox the drop"
             />
           </FieldGroup>
         </div>
 
-        <FieldGroup label="Surprise Card Title">
+        <FieldGroup label="Final Card Title">
           <TextInput
             value={finale.title}
             onValueChange={(v) => updateFinale("title", v)}
-            placeholder="Happy Birthday! 🎉"
+            placeholder="Happy Birthday, Legend! 🔥"
           />
         </FieldGroup>
 
-        <FieldGroup label="Surprise Card Message">
+        <FieldGroup label="Final Card Message">
           <TextAreaInput
             rows={4}
             value={finale.message}
             onValueChange={(v) => updateFinale("message", v)}
-            placeholder="Your final surprise message..."
+            placeholder="Your final birthday message..."
           />
         </FieldGroup>
 
@@ -174,7 +174,7 @@ export default function LetterFinaleTab({
             <TextInput
               value={finale.ctaLabel}
               onValueChange={(v) => updateFinale("ctaLabel", v)}
-              placeholder="e.g. Watch Your Video 🎬"
+              placeholder="e.g. Watch Edit 🎬"
             />
           </FieldGroup>
 

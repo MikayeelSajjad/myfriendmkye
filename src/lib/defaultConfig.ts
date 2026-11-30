@@ -2,75 +2,75 @@ import type { SiteConfig } from "./types";
 
 export const defaultConfig: SiteConfig = {
   general: {
-    recipientName: "My Love",
+    recipientName: "Bro",
     passcode: "2007",
-    siteTitle: "Happy Birthday 🎂",
-    primaryColor: "#e91e8c",
-    secondaryColor: "#ff6fb7",
+    siteTitle: "Level Up! Happy Birthday ⚡",
+    primaryColor: "#38bdf8",
+    secondaryColor: "#8b5cf6",
     bgMusicUrl: "",
     welcomeImageUrl: "",
     showMusicToggle: true,
     showLanguagePill: false,
-    languageLabel: "EN",
+    languageLabel: "JP",
   },
 
   balloons: {
-    heading: "A little something for you…",
-    words: ["You", "are", "so", "special"],
+    heading: "Unlock Your Power-Ups…",
+    words: ["Fearless", "Unstoppable", "Legendary", "Goated"],
   },
 
   cake: {
-    heading: "Make a Wish 🎂",
-    wishText: "Close your eyes & make a wish",
+    heading: "Level Up Day ⚡",
+    wishText: "Make your next arc legendary",
   },
 
   bouquet: {
-    heading: "A Bouquet of Love 💐",
+    heading: "Bro Code & Aura ⚡",
     bouquetImageUrl: "",
     loveNotes: [
-      { id: "ln-1", text: "Forever yours 🤍" },
-      { id: "ln-2", text: "You make my world beautiful" },
-      { id: "ln-3", text: "You are my sunshine ☀️" },
-      { id: "ln-4", text: "Happy Birthday My Love 💗" },
-      { id: "ln-5", text: "I'm lucky to have you 🥺" },
-      { id: "ln-6", text: "You are my favorite person 💕" },
+      { id: "ln-1", text: "Day-one nakama 🤜🤛" },
+      { id: "ln-2", text: "Built different, always 🔥" },
+      { id: "ln-3", text: "Main character energy ⚡" },
+      { id: "ln-4", text: "Happy Level-Up Day 🎂" },
+      { id: "ln-5", text: "Got your back, always 🛡️" },
+      { id: "ln-6", text: "Goated since day one 👑" },
     ],
   },
 
   polaroids: {
-    heading: "Our Memories 📸",
-    subtitle: "Swipe through our favorite moments",
+    heading: "Arc Highlights 📸",
+    subtitle: "Swipe through the squad memories",
     cards: [
-      { id: "pc-1", imageUrl: "", caption: "Happy Birthday! 🎂" },
-      { id: "pc-2", imageUrl: "", caption: "Celebrating you 🎉" },
-      { id: "pc-3", imageUrl: "", caption: "My favorite smile 😊" },
-      { id: "pc-4", imageUrl: "", caption: "Together forever 💕" },
+      { id: "pc-1", imageUrl: "", caption: "Level Up Day! ⚡" },
+      { id: "pc-2", imageUrl: "", caption: "Squad Mode Activated 🔥" },
+      { id: "pc-3", imageUrl: "", caption: "Unbeatable Duo 🤜🤛" },
+      { id: "pc-4", imageUrl: "", caption: "Next Arc: Legendary 👑" },
     ],
   },
 
   letter: {
-    heading: "A Letter For You 💌",
-    tapHint: "Tap to open",
-    greeting: "My Dearest Love,",
-    body: `Today is your special day, and I want you to know just how much you mean to me.
+    heading: "A Scroll For You 📜",
+    tapHint: "Tap the seal to unseal",
+    greeting: "Yo Bro,",
+    body: `Today you officially level up, and I had to put together something worthy of the day.
 
-From the moment you came into my life, everything changed for the better. Your smile lights up my darkest days, your laugh is my favorite melody, and your love is the greatest gift I've ever received.
+From all the crazy laughs, late-night grind sessions, and unforgettable memories we've stacked up — having a friend like you in my corner makes every arc way better.
 
-Every moment with you feels like a beautiful dream that I never want to wake up from. You've taught me what it means to truly love and be loved in return.
+No matter how tough the boss fights get, you always show up strong, stay loyal, and bring real main-character energy to the squad.
 
-On this birthday, I wish you all the happiness in the world — because that's exactly what you deserve. May this year bring you endless joy, beautiful surprises, and all the love your heart can hold.
+This year, I'm wishing you massive wins, clutch moments, good health, and nothing but peak days ahead. Keep aiming higher and breaking limits.
 
-Happy Birthday, my love. Here's to many more birthdays together. 🎂💕`,
-    signature: "Forever & Always Yours ❤️",
-    typingSpeed: 30,
+Happy Birthday, legend. Let's make this next chapter unforgettable. ⚡🔥`,
+    signature: "Your Day-One Nakama 🤜🤛",
+    typingSpeed: 26,
   },
 
   finale: {
-    heading: "One Last Surprise… 🎁",
-    tapHint: "Tap to reveal",
-    title: "Happy Birthday! 🎉",
+    heading: "Final Drop… 🎁",
+    tapHint: "Tap to unbox the drop",
+    title: "Happy Birthday, Legend! 🔥",
     message:
-      "Thank you for being the most amazing person in my life. I love you more than words could ever say. Here's to another year of love, laughter, and beautiful memories together. 💖",
+      "Thanks for being one of the realest friends out there. Here's to another year of big wins, epic memories, and leveling up to new heights. Stay unstoppable, bro. ⚡👑",
     mediaUrl: "",
     ctaLabel: "",
     ctaUrl: "",

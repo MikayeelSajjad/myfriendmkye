@@ -21,28 +21,31 @@ export default function WelcomeScreen({
 }: WelcomeScreenProps) {
   const [imgError, setImgError] = useState(false);
   const [noOffset, setNoOffset] = useState<{ x: number; y: number }>({ x: 0, y: 0 });
-  const [dodgeCount, setDodgeCount] = useState(0);
+  const [showNiceTry, setShowNiceTry] = useState(false);
   const arenaRef = useRef<HTMLDivElement>(null);
+  const niceTryTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   // Celebration confetti burst on arrival
   useEffect(() => {
     const timer = setTimeout(() => {
       confetti({
         particleCount: 70,
-        spread: 75,
+        spread: 78,
         origin: { y: 0.55 },
-        colors: ["#ff6fb7", "#f472b6", "#fde047", "#c4b5fd", "#ffffff"],
+        colors: [primaryColor, secondaryColor, "#facc15", "#f43f5e", "#e2e8f0"],
       });
     }, 250);
-    return () => clearTimeout(timer);
-  }, []);
+    return () => {
+      clearTimeout(timer);
+      if (niceTryTimerRef.current) clearTimeout(niceTryTimerRef.current);
+    };
+  }, [primaryColor, secondaryColor]);
 
   const dodgeNoButton = () => {
     const arena = arenaRef.current;
     const maxX = arena ? Math.min(115, Math.floor(arena.clientWidth / 2) - 52) : 95;
     const maxY = 58;
 
-    // Pick a distinct jump away from the current spot
     let nextX = Math.round((Math.random() * 2 - 1) * maxX);
     let nextY = Math.round((Math.random() * 2 - 1) * maxY);
 
@@ -54,7 +57,12 @@ export default function WelcomeScreen({
     }
 
     setNoOffset({ x: nextX, y: nextY });
-    setDodgeCount((c) => c + 1);
+    setShowNiceTry(true);
+
+    if (niceTryTimerRef.current) clearTimeout(niceTryTimerRef.current);
+    niceTryTimerRef.current = setTimeout(() => {
+      setShowNiceTry(false);
+    }, 950);
   };
 
   const showCustomImage = Boolean(welcomeImageUrl?.trim()) && !imgError;
@@ -68,18 +76,21 @@ export default function WelcomeScreen({
         transition={{ duration: 0.55 }}
         className="space-y-2"
       >
-        <span className="inline-block rounded-full border border-white/80 bg-white/70 px-4 py-1 text-xs font-semibold tracking-wider text-rose-500 uppercase shadow-xs backdrop-blur-sm">
-          ✨ Special Day ✨
+        <span className="inline-block rounded-full border border-cyan-400/35 bg-slate-900/80 px-4 py-1 text-xs font-bold tracking-widest text-cyan-300 uppercase shadow-md backdrop-blur-sm">
+          ⚡ LEVEL UP ARC ⚡
         </span>
         <h1
-          className="font-dancing text-4xl leading-tight sm:text-5xl"
-          style={{ color: primaryColor }}
+          className="font-dancing text-4xl font-bold leading-tight sm:text-5xl"
+          style={{
+            color: primaryColor,
+            textShadow: `0 0 24px ${primaryColor}45`,
+          }}
         >
           Happy Birthday, {recipientName}
         </h1>
       </motion.div>
 
-      {/* Cute birthday illustration (or custom image) */}
+      {/* Dark Anime Boy Hero Illustration (or custom image) */}
       <motion.div
         initial={{ opacity: 0, scale: 0.9 }}
         animate={{ opacity: 1, scale: 1 }}
@@ -87,7 +98,10 @@ export default function WelcomeScreen({
         className="my-4 flex items-center justify-center"
       >
         {showCustomImage ? (
-          <div className="relative overflow-hidden rounded-3xl border-4 border-white/90 bg-white/60 p-1.5 shadow-xl backdrop-blur-sm">
+          <div
+            className="relative overflow-hidden rounded-3xl border-2 bg-slate-900/80 p-1.5 shadow-2xl backdrop-blur-sm"
+            style={{ borderColor: `${primaryColor}70` }}
+          >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={welcomeImageUrl}
@@ -99,114 +113,166 @@ export default function WelcomeScreen({
         ) : (
           <motion.div
             animate={{ y: [0, -6, 0] }}
-            transition={{ duration: 3.8, repeat: Infinity, ease: "easeInOut" }}
+            transition={{ duration: 3.6, repeat: Infinity, ease: "easeInOut" }}
             className="w-64 sm:w-72"
           >
-            {/* Cute Pastel Bears with Party Hats & Birthday Cake SVG */}
-            <svg viewBox="0 0 320 260" className="h-auto w-full drop-shadow-md">
-              {/* Soft ground shadow */}
-              <ellipse cx="160" cy="238" rx="120" ry="14" fill="#f9a8d4" opacity="0.28" />
+            {/* Dark Shonen Anime Hero with Aura Ring & Cyber Birthday Flame */}
+            <svg viewBox="0 0 300 265" className="h-auto w-full drop-shadow-[0_14px_26px_rgba(0,0,0,0.75)]">
+              <defs>
+                <linearGradient id="auraCircleGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stopColor={primaryColor} />
+                  <stop offset="100%" stopColor={secondaryColor} />
+                </linearGradient>
+                <linearGradient id="hoodieGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stopColor="#1e293b" />
+                  <stop offset="100%" stopColor="#090d1a" />
+                </linearGradient>
+                <linearGradient id="hairGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stopColor="#1e293b" />
+                  <stop offset="100%" stopColor="#020617" />
+                </linearGradient>
+              </defs>
 
-              {/* Left Cute Bear */}
-              <g transform="translate(22, 34)">
-                {/* Party hat */}
-                <polygon points="58,0 38,40 78,40" fill="#a5d8ff" />
-                <path d="M46,24 L70,24" stroke="#ffffff" strokeWidth="3" strokeLinecap="round" />
-                <circle cx="58" cy="0" r="6" fill="#fde047" />
-                {/* Ears */}
-                <circle cx="34" cy="48" r="14" fill="#f5d0b5" />
-                <circle cx="34" cy="48" r="8" fill="#fbcfe8" />
-                <circle cx="82" cy="48" r="14" fill="#f5d0b5" />
-                <circle cx="82" cy="48" r="8" fill="#fbcfe8" />
-                {/* Head */}
-                <circle cx="58" cy="68" r="32" fill="#f5d0b5" />
-                {/* Cheeks */}
-                <ellipse cx="40" cy="75" rx="6" ry="3.5" fill="#fda4af" opacity="0.7" />
-                <ellipse cx="76" cy="75" rx="6" ry="3.5" fill="#fda4af" opacity="0.7" />
-                {/* Eyes & Smile */}
-                <circle cx="46" cy="64" r="3.5" fill="#4a3030" />
-                <circle cx="70" cy="64" r="3.5" fill="#4a3030" />
-                <circle cx="45" cy="62.5" r="1.2" fill="#ffffff" />
-                <circle cx="69" cy="62.5" r="1.2" fill="#ffffff" />
-                <ellipse cx="58" cy="72" rx="8" ry="6" fill="#fff7ed" />
-                <circle cx="58" cy="70" r="2.8" fill="#4a3030" />
-                <path d="M54 75 Q58 79 62 75" stroke="#4a3030" strokeWidth="2" fill="none" strokeLinecap="round" />
-                {/* Body */}
-                <ellipse cx="58" cy="126" rx="28" ry="34" fill="#f5d0b5" />
-                <ellipse cx="58" cy="128" rx="16" ry="20" fill="#fff7ed" />
-                {/* Waving arm */}
-                <ellipse cx="26" cy="108" rx="11" ry="18" transform="rotate(-35 26 108)" fill="#f5d0b5" />
-                <ellipse cx="86" cy="120" rx="10" ry="16" transform="rotate(20 86 120)" fill="#f5d0b5" />
-              </g>
+              {/* Glowing Anime Magic / Energy Circle Backdrop */}
+              <motion.circle
+                cx="150"
+                cy="128"
+                r="94"
+                fill="none"
+                stroke="url(#auraCircleGrad)"
+                strokeWidth="2.5"
+                strokeDasharray="10 7"
+                opacity="0.6"
+                animate={{ rotate: 360 }}
+                transition={{ duration: 24, repeat: Infinity, ease: "linear" }}
+                style={{ originX: "150px", originY: "128px" }}
+              />
+              <circle
+                cx="150"
+                cy="128"
+                r="82"
+                fill="none"
+                stroke={primaryColor}
+                strokeWidth="1"
+                opacity="0.3"
+              />
 
-              {/* Right Cute Bear (pinkish cream) */}
-              <g transform="translate(182, 36)">
-                {/* Party hat */}
-                <polygon points="58,0 38,40 78,40" fill="#fbcfe8" />
-                <circle cx="54" cy="22" r="3" fill="#ffffff" />
-                <circle cx="64" cy="30" r="3" fill="#fde047" />
-                <circle cx="58" cy="0" r="6" fill={primaryColor} />
-                {/* Ears */}
-                <circle cx="34" cy="48" r="14" fill="#ffe4e6" />
-                <circle cx="34" cy="48" r="8" fill="#fda4af" />
-                <circle cx="82" cy="48" r="14" fill="#ffe4e6" />
-                <circle cx="82" cy="48" r="8" fill="#fda4af" />
-                {/* Head */}
-                <circle cx="58" cy="68" r="32" fill="#ffe4e6" />
-                {/* Cheeks */}
-                <ellipse cx="40" cy="75" rx="6" ry="3.5" fill="#fb7185" opacity="0.55" />
-                <ellipse cx="76" cy="75" rx="6" ry="3.5" fill="#fb7185" opacity="0.55" />
-                {/* Happy Eyes */}
-                <path d="M42 65 Q46 60 50 65" stroke="#4a3030" strokeWidth="2.6" fill="none" strokeLinecap="round" />
-                <path d="M66 65 Q70 60 74 65" stroke="#4a3030" strokeWidth="2.6" fill="none" strokeLinecap="round" />
-                <ellipse cx="58" cy="72" rx="8" ry="6" fill="#ffffff" />
-                <circle cx="58" cy="70" r="2.8" fill="#4a3030" />
-                <path d="M54 75 Q58 79 62 75" stroke="#4a3030" strokeWidth="2" fill="none" strokeLinecap="round" />
-                {/* Body */}
-                <ellipse cx="58" cy="126" rx="28" ry="34" fill="#ffe4e6" />
-                <ellipse cx="58" cy="128" rx="16" ry="20" fill="#ffffff" />
-                <ellipse cx="30" cy="120" rx="10" ry="16" transform="rotate(-20 30 120)" fill="#ffe4e6" />
-                <ellipse cx="90" cy="108" rx="11" ry="18" transform="rotate(35 90 108)" fill="#ffe4e6" />
-              </g>
+              {/* Ground neon shadow */}
+              <ellipse cx="150" cy="244" rx="95" ry="12" fill={primaryColor} opacity="0.22" />
 
-              {/* Center Birthday Cake */}
-              <g transform="translate(110, 128)">
-                {/* Plate */}
-                <ellipse cx="50" cy="96" rx="52" ry="10" fill="#ffffff" />
-                {/* Bottom Tier */}
-                <rect x="12" y="60" width="76" height="34" rx="10" fill="#f9a8d4" />
-                {/* Top Tier */}
-                <rect x="20" y="34" width="60" height="28" rx="8" fill="#fbcfe8" />
-                {/* Frosting drips */}
-                <path
-                  d="M20 42 Q28 52 35 42 Q42 52 50 42 Q58 52 65 42 Q72 52 80 42 L80 34 Q80 30 74 30 L26 30 Q20 30 20 34 Z"
-                  fill="#ffffff"
-                />
-                {/* Sprinkles */}
-                <circle cx="34" cy="74" r="2.5" fill="#fde047" />
-                <circle cx="50" cy="79" r="2.5" fill="#a5d8ff" />
-                <circle cx="67" cy="73" r="2.5" fill="#ffffff" />
-                {/* Candle */}
-                <rect x="46" y="10" width="8" height="22" rx="3" fill="#fde68a" />
-                <motion.ellipse
-                  cx="50"
-                  cy="4"
-                  rx="4.5"
-                  ry="7"
-                  fill="#fb923c"
-                  animate={{ scaleY: [1, 1.18, 0.95, 1], opacity: [0.9, 1, 0.85, 0.9] }}
-                  transition={{ duration: 0.7, repeat: Infinity }}
-                />
-                <ellipse cx="50" cy="5" rx="2.2" ry="3.8" fill="#fef08a" />
-              </g>
-
-              {/* Floating heart between bears */}
+              {/* Anime aura flames */}
               <motion.path
-                d="M160 66 C160 66 146 56 146 47 C146 42 150 39 154 39 C157 39 159 41 160 43 C161 41 163 39 166 39 C170 39 174 42 174 47 C174 56 160 66 160 66 Z"
+                d="M72 205 Q55 155 82 115 Q70 155 90 190 Z"
                 fill={primaryColor}
-                animate={{ scale: [1, 1.18, 1], y: [0, -4, 0] }}
+                opacity="0.35"
+                animate={{ scaleY: [1, 1.15, 0.95, 1], opacity: [0.3, 0.55, 0.3] }}
                 transition={{ duration: 1.8, repeat: Infinity }}
-                style={{ originX: "160px", originY: "52px" }}
+                style={{ originX: "80px", originY: "200px" }}
+              />
+              <motion.path
+                d="M228 205 Q245 155 218 115 Q230 155 210 190 Z"
+                fill={secondaryColor}
+                opacity="0.35"
+                animate={{ scaleY: [1, 1.15, 0.95, 1], opacity: [0.3, 0.55, 0.3] }}
+                transition={{ duration: 2.1, repeat: Infinity }}
+                style={{ originX: "220px", originY: "200px" }}
+              />
+
+              {/* Tech Hoodie Shoulders & Torso */}
+              <path
+                d="M84 236 L98 168 Q150 152 202 168 L216 236 Z"
+                fill="url(#hoodieGrad)"
+                stroke="#334155"
+                strokeWidth="2"
+              />
+              {/* Neon hoodie accent stripes */}
+              <path d="M104 176 L96 236" stroke={primaryColor} strokeWidth="2.5" opacity="0.8" />
+              <path d="M196 176 L204 236" stroke={secondaryColor} strokeWidth="2.5" opacity="0.8" />
+              {/* High Anime Collar */}
+              <path
+                d="M114 156 L150 178 L186 156 L180 182 L150 195 L120 182 Z"
+                fill="#0f172a"
+                stroke={primaryColor}
+                strokeWidth="2"
+              />
+
+              {/* Neck */}
+              <rect x="139" y="138" width="22" height="24" rx="8" fill="#f3cbb0" />
+
+              {/* Anime Face (sharp jawline) */}
+              <path
+                d="M112 96 C112 72 188 72 188 96 L184 128 L150 150 L116 128 Z"
+                fill="#fae0cb"
+              />
+
+              {/* Headphones around ears */}
+              <rect x="103" y="96" width="12" height="30" rx="5" fill="#0f172a" stroke={primaryColor} strokeWidth="2" />
+              <rect x="185" y="96" width="12" height="30" rx="5" fill="#0f172a" stroke={primaryColor} strokeWidth="2" />
+
+              {/* Sharp Anime Eyes with glowing cyan iris */}
+              <path d="M123 106 L142 110 L139 116 L124 114 Z" fill="#0f172a" />
+              <circle cx="133" cy="112" r="3.4" fill={primaryColor} />
+              <circle cx="131.5" cy="110.8" r="1.2" fill="#ffffff" />
+
+              <path d="M177 106 L158 110 L161 116 L176 114 Z" fill="#0f172a" />
+              <circle cx="167" cy="112" r="3.4" fill={primaryColor} />
+              <circle cx="165.5" cy="110.8" r="1.2" fill="#ffffff" />
+
+              {/* Confident Anime Eyebrows */}
+              <path d="M121 99 L143 103" stroke="#0f172a" strokeWidth="3" strokeLinecap="round" />
+              <path d="M179 99 L157 103" stroke="#0f172a" strokeWidth="3" strokeLinecap="round" />
+
+              {/* Nose & Confident Smirk */}
+              <path d="M150 116 L148 124 L152 125" stroke="#d4a083" strokeWidth="1.8" fill="none" strokeLinecap="round" />
+              <path d="M140 133 Q151 138 162 131" stroke="#7c2d12" strokeWidth="2.3" fill="none" strokeLinecap="round" />
+
+              {/* Spiky Dark Anime Hair */}
+              <path
+                d="M106 105 C100 72 118 42 150 38 C182 42 200 72 194 105 L186 88 L175 104 L165 80 L151 107 L139 81 L126 104 L115 86 Z"
+                fill="url(#hairGrad)"
+              />
+              {/* Extra anime hair spikes */}
+              <polygon points="150,24 138,50 162,48" fill="#0f172a" />
+              <polygon points="116,42 104,68 128,62" fill="#0f172a" />
+              <polygon points="184,42 196,68 172,62" fill="#0f172a" />
+              {/* Cyan hair highlight */}
+              <path d="M138 56 L150 86" stroke={primaryColor} strokeWidth="2.2" strokeLinecap="round" opacity="0.7" />
+              <path d="M164 56 L158 82" stroke={secondaryColor} strokeWidth="2" strokeLinecap="round" opacity="0.6" />
+
+              {/* Cyber Birthday Cake held in front */}
+              <g transform="translate(115, 174)">
+                <ellipse cx="35" cy="54" rx="38" ry="8" fill="#0f172a" stroke={primaryColor} strokeWidth="1.5" />
+                <rect x="8" y="28" width="54" height="24" rx="6" fill="#1e293b" stroke={secondaryColor} strokeWidth="1.5" />
+                <path
+                  d="M8 33 Q17 41 26 33 Q35 41 44 33 Q53 41 62 33 L62 28 Q62 24 56 24 L14 24 Q8 24 8 28 Z"
+                  fill={primaryColor}
+                />
+                {/* Candle */}
+                <rect x="32" y="10" width="6" height="15" rx="2" fill="#e2e8f0" />
+                <motion.ellipse
+                  cx="35"
+                  cy="5"
+                  rx="4"
+                  ry="6.5"
+                  fill="#fb923c"
+                  animate={{ scaleY: [1, 1.2, 0.92, 1], opacity: [0.9, 1, 0.85, 0.9] }}
+                  transition={{ duration: 0.65, repeat: Infinity }}
+                />
+                <ellipse cx="35" cy="6" rx="2" ry="3.4" fill="#fef08a" />
+              </g>
+
+              {/* Floating Lightning Sparks */}
+              <motion.path
+                d="M66 72 L58 84 L65 84 L61 96 L72 81 L65 81 Z"
+                fill="#facc15"
+                animate={{ opacity: [0.4, 1, 0.4], y: [0, -4, 0] }}
+                transition={{ duration: 1.8, repeat: Infinity }}
+              />
+              <motion.path
+                d="M236 74 L228 86 L235 86 L231 98 L242 83 L235 83 Z"
+                fill={primaryColor}
+                animate={{ opacity: [0.4, 1, 0.4], y: [0, -5, 0] }}
+                transition={{ duration: 2.1, repeat: Infinity }}
               />
             </svg>
           </motion.div>
@@ -221,8 +287,8 @@ export default function WelcomeScreen({
         transition={{ duration: 0.5, delay: 0.25 }}
         className="w-full space-y-5"
       >
-        <p className="font-caveat text-2xl font-semibold text-rose-700">
-          Are you excited for what&apos;s next?
+        <p className="font-caveat text-2xl font-bold text-slate-200">
+          Ready to enter the next arc?
         </p>
 
         <div className="relative flex min-h-[112px] items-center justify-center gap-4">
@@ -231,13 +297,13 @@ export default function WelcomeScreen({
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.94 }}
             onClick={onContinue}
-            className="z-10 rounded-full px-9 py-3.5 text-base font-bold text-white shadow-lg transition"
+            className="z-10 rounded-full px-9 py-3.5 text-base font-bold text-white shadow-lg transition [text-shadow:0_1px_2px_rgba(0,0,0,0.45)]"
             style={{
               background: `linear-gradient(135deg, ${primaryColor}, ${secondaryColor})`,
-              boxShadow: `0 10px 25px -5px ${primaryColor}70`,
+              boxShadow: `0 10px 28px -5px ${primaryColor}75`,
             }}
           >
-            Yes! 💖
+            Let&apos;s Go! ⚡
           </motion.button>
 
           <motion.button
@@ -253,9 +319,9 @@ export default function WelcomeScreen({
             }}
             animate={{ x: noOffset.x, y: noOffset.y }}
             transition={{ type: "spring", stiffness: 380, damping: 20 }}
-            className="rounded-full border border-rose-200 bg-white/80 px-7 py-3.5 text-sm font-semibold text-rose-500 shadow-sm backdrop-blur-sm select-none"
+            className="rounded-full border border-slate-700 bg-slate-900/85 px-7 py-3.5 text-sm font-semibold text-slate-300 shadow-md backdrop-blur-sm select-none hover:border-slate-500"
           >
-            {dodgeCount >= 3 ? "Nice try 😜" : "No"}
+            {showNiceTry ? "Nice try 😏" : "No"}
           </motion.button>
         </div>
       </motion.div>

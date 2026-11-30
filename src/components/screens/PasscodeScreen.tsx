@@ -82,7 +82,7 @@ export default function PasscodeScreen({
 
   return (
     <div className="relative flex flex-1 min-h-[100dvh] sm:min-h-[calc(100dvh-2rem)] flex-col items-center justify-between px-6 py-8 text-center">
-      {/* Top: 3D-style Glossy Pink Heart Padlock & Golden Key SVG */}
+      {/* Top: Dark Anime Cyber Vault Padlock & Kunai Key SVG */}
       <div className="mt-2 flex flex-col items-center">
         <motion.div
           animate={
@@ -97,30 +97,30 @@ export default function PasscodeScreen({
               ? { duration: 0.45 }
               : status === "unlocked"
                 ? { duration: 0.6, ease: "easeOut" }
-                : { duration: 3.4, repeat: Infinity, ease: "easeInOut" }
+                : { duration: 3.2, repeat: Infinity, ease: "easeInOut" }
           }
-          className="relative flex h-36 w-44 items-center justify-center"
+          className="relative flex h-36 w-48 items-center justify-center"
         >
-          {/* Unlock sparkles */}
+          {/* Unlock energy burst */}
           <AnimatePresence>
             {status === "unlocked" && (
               <>
                 {[
-                  { x: -58, y: -38, delay: 0 },
-                  { x: 60, y: -32, delay: 0.08 },
-                  { x: -48, y: 36, delay: 0.14 },
-                  { x: 54, y: 32, delay: 0.1 },
-                  { x: 0, y: -56, delay: 0.05 },
+                  { x: -62, y: -38, delay: 0 },
+                  { x: 64, y: -34, delay: 0.08 },
+                  { x: -50, y: 36, delay: 0.14 },
+                  { x: 56, y: 32, delay: 0.1 },
+                  { x: 0, y: -58, delay: 0.05 },
                 ].map((s, idx) => (
                   <motion.svg
                     key={idx}
                     width="20"
                     height="20"
                     viewBox="0 0 24 24"
-                    fill="#fbbf24"
+                    fill={idx % 2 === 0 ? primaryColor : "#facc15"}
                     className="absolute"
                     initial={{ scale: 0, x: 0, y: 0, opacity: 1 }}
-                    animate={{ scale: [0, 1.25, 0], x: s.x, y: s.y, opacity: [1, 1, 0] }}
+                    animate={{ scale: [0, 1.35, 0], x: s.x, y: s.y, opacity: [1, 1, 0] }}
                     transition={{ duration: 0.75, delay: s.delay }}
                   >
                     <path d="M12 2L14.2 9.8L22 12L14.2 14.2L12 22L9.8 14.2L2 12L9.8 9.8L12 2Z" />
@@ -130,30 +130,41 @@ export default function PasscodeScreen({
             )}
           </AnimatePresence>
 
-          <svg viewBox="0 0 200 175" className="h-full w-full drop-shadow-lg">
+          <svg viewBox="0 0 210 175" className="h-full w-full drop-shadow-[0_12px_22px_rgba(0,0,0,0.7)]">
             <defs>
-              <linearGradient id="heartLockGrad" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stopColor={secondaryColor} />
-                <stop offset="55%" stopColor={primaryColor} />
-                <stop offset="100%" stopColor="#be185d" />
+              <linearGradient id="vaultArmorGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stopColor="#1e293b" />
+                <stop offset="55%" stopColor="#0f172a" />
+                <stop offset="100%" stopColor="#020617" />
               </linearGradient>
-              <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stopColor="#fef08a" />
-                <stop offset="50%" stopColor="#f59e0b" />
-                <stop offset="100%" stopColor="#d97706" />
+              <linearGradient id="neonEdgeGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stopColor={primaryColor} />
+                <stop offset="100%" stopColor={secondaryColor} />
               </linearGradient>
-              <linearGradient id="shackleGrad" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0%" stopColor="#fde68a" />
-                <stop offset="50%" stopColor="#fbbf24" />
-                <stop offset="100%" stopColor="#b45309" />
+              <linearGradient id="cyberShackleGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stopColor="#94a3b8" />
+                <stop offset="50%" stopColor="#e2e8f0" />
+                <stop offset="100%" stopColor="#475569" />
               </linearGradient>
             </defs>
 
-            {/* Padlock Shackle (lifts and rotates slightly when unlocked) */}
-            <motion.path
-              d="M66 72 V48 C66 24 114 24 114 48 V72"
+            {/* Ambient aura ring behind vault */}
+            <circle
+              cx="92"
+              cy="102"
+              r="52"
               fill="none"
-              stroke="url(#shackleGrad)"
+              stroke={primaryColor}
+              strokeWidth="1.5"
+              strokeDasharray="6 5"
+              opacity="0.35"
+            />
+
+            {/* Armored Shackle */}
+            <motion.path
+              d="M66 72 V44 C66 20 118 20 118 44 V72"
+              fill="none"
+              stroke="url(#cyberShackleGrad)"
               strokeWidth="12"
               strokeLinecap="round"
               animate={
@@ -165,78 +176,87 @@ export default function PasscodeScreen({
               transition={{ type: "spring", stiffness: 260, damping: 16 }}
             />
 
-            {/* Heart Padlock Body */}
+            {/* Hexagonal / Shield Cyber Vault Body */}
             <path
-              d="M90 156 C90 156 32 122 32 82 C32 61 48 48 66 48 C77 48 85 54 90 62 C95 54 103 48 114 48 C132 48 148 61 148 82 C148 122 90 156 90 156 Z"
-              fill="url(#heartLockGrad)"
+              d="M42 70 L92 58 L142 70 L146 122 L92 156 L38 122 Z"
+              fill="url(#vaultArmorGrad)"
+              stroke="url(#neonEdgeGrad)"
+              strokeWidth="3"
+              strokeLinejoin="round"
             />
 
-            {/* Glossy 3D highlight on heart */}
-            <ellipse
-              cx="60"
-              cy="75"
-              rx="13"
-              ry="8"
-              transform="rotate(-32 60 75)"
-              fill="white"
-              opacity="0.45"
+            {/* Inner armor bevel lines */}
+            <path
+              d="M52 78 L92 68 L132 78 L135 117 L92 144 L49 117 Z"
+              fill="none"
+              stroke={primaryColor}
+              strokeWidth="1"
+              opacity="0.35"
             />
-            <circle cx="52" cy="90" r="4" fill="white" opacity="0.35" />
 
-            {/* Golden keyhole */}
-            <circle cx="90" cy="94" r="9" fill="url(#goldGrad)" />
-            <path d="M86 98 L94 98 L96 116 L84 116 Z" fill="url(#goldGrad)" />
-            <circle cx="90" cy="94" r="5" fill="#701a3e" />
-            <path d="M88 97 L92 97 L93.5 113 L86.5 113 Z" fill="#701a3e" />
+            {/* Glowing Anime Core Crest */}
+            <circle
+              cx="92"
+              cy="103"
+              r="18"
+              fill="#020617"
+              stroke={status === "unlocked" ? "#10b981" : primaryColor}
+              strokeWidth="2.5"
+            />
+            <path
+              d="M95 90 L84 105 L93 105 L89 118 L101 101 L92 101 Z"
+              fill={status === "unlocked" ? "#34d399" : primaryColor}
+            />
 
-            {/* Golden Key */}
+            {/* Kunai / Energy Key */}
             <motion.g
               animate={
                 status === "unlocked"
                   ? { x: -24, y: -4, rotate: -18 }
-                  : { x: 0, y: 0, rotate: 12 }
+                  : { x: 0, y: 0, rotate: 10 }
               }
               transition={{ type: "spring", stiffness: 200, damping: 14 }}
-              style={{ originX: "152px", originY: "115px" }}
+              style={{ originX: "155px", originY: "112px" }}
             >
-              {/* Key shaft */}
+              {/* Blade */}
+              <polygon
+                points="116,112 134,104 152,112 134,120"
+                fill="url(#neonEdgeGrad)"
+              />
+              {/* Handle */}
               <rect
-                x="118"
-                y="110"
-                width="44"
-                height="8"
-                rx="4"
-                fill="url(#goldGrad)"
+                x="150"
+                y="108.5"
+                width="20"
+                height="7"
+                rx="2"
+                fill="#94a3b8"
               />
-              {/* Key teeth */}
-              <rect x="122" y="117" width="6" height="9" rx="2" fill="url(#goldGrad)" />
-              <rect x="132" y="117" width="6" height="7" rx="2" fill="url(#goldGrad)" />
-              {/* Key bow (heart-ish ring) */}
+              {/* Kunai Ring */}
               <circle
-                cx="168"
-                cy="114"
-                r="15"
+                cx="178"
+                cy="112"
+                r="11"
                 fill="none"
-                stroke="url(#goldGrad)"
-                strokeWidth="7"
+                stroke={primaryColor}
+                strokeWidth="4.5"
               />
-              <circle cx="164" cy="107" r="2.5" fill="#fef9c3" />
             </motion.g>
           </svg>
         </motion.div>
 
         <h1
-          className="mt-1 text-lg font-extrabold tracking-[0.2em] uppercase"
+          className="font-dancing mt-1 text-xl font-bold tracking-[0.22em] uppercase"
           style={{ color: primaryColor }}
         >
           ENTER PASSCODE
         </h1>
-        <p className="mt-1.5 text-sm font-medium text-rose-500/85">
-          Something special is waiting for you
+        <p className="mt-1.5 text-sm font-medium text-slate-400">
+          Unlock the secret birthday mission
         </p>
       </div>
 
-      {/* Middle: 4 (or N) rounded bright-pink digit display boxes */}
+      {/* Middle: 4 (or N) dark neon digit display boxes */}
       <motion.div
         animate={status === "error" ? { x: [0, -10, 10, -8, 8, -4, 4, 0] } : { x: 0 }}
         transition={{ duration: 0.4 }}
@@ -257,15 +277,15 @@ export default function PasscodeScreen({
                       ? "#10b981"
                       : isFilled
                         ? primaryColor
-                        : `${secondaryColor}99`,
+                        : "rgba(100, 116, 139, 0.55)",
               }}
               transition={{ duration: 0.2 }}
-              className="flex h-14 w-13 items-center justify-center rounded-2xl border-2 bg-white/80 text-2xl font-bold shadow-sm backdrop-blur-sm"
+              className="flex h-14 w-13 items-center justify-center rounded-2xl border-2 bg-slate-900/85 text-2xl font-bold shadow-lg backdrop-blur-md"
               style={{
-                color: status === "error" ? "#ef4444" : primaryColor,
+                color: status === "error" ? "#f87171" : primaryColor,
                 boxShadow: isFilled
-                  ? `0 6px 18px -4px ${primaryColor}45`
-                  : "0 4px 12px -4px rgba(233, 30, 140, 0.14)",
+                  ? `0 0 20px -4px ${primaryColor}65`
+                  : "0 6px 16px -4px rgba(0, 0, 0, 0.45)",
               }}
             >
               {isFilled ? char : "•"}
@@ -278,22 +298,22 @@ export default function PasscodeScreen({
         <motion.p
           initial={{ opacity: 0, y: -4 }}
           animate={{ opacity: 1, y: 0 }}
-          className="-mt-2 mb-1 text-xs font-semibold text-rose-600"
+          className="-mt-2 mb-1 text-xs font-semibold text-rose-400"
         >
-          Oops! Try again 💕
+          Access Denied — Try again ⚡
         </motion.p>
       )}
       {status === "unlocked" && (
         <motion.p
           initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
-          className="-mt-2 mb-1 text-xs font-semibold text-emerald-600"
+          className="-mt-2 mb-1 text-xs font-semibold text-emerald-400"
         >
-          Unlocked! ✨
+          Vault Unlocked! ⚡
         </motion.p>
       )}
 
-      {/* Bottom: Soft glassmorphic circular numeric keypad */}
+      {/* Bottom: Dark glassmorphic circular numeric keypad */}
       <div className="mb-2 grid w-full max-w-[270px] grid-cols-3 gap-3.5">
         {KEYPAD_ROWS.flat().map((key, idx) => {
           if (key === "") {
@@ -308,7 +328,7 @@ export default function PasscodeScreen({
                 whileTap={{ scale: 0.9 }}
                 onClick={handleBackspace}
                 aria-label="Backspace"
-                className="mx-auto flex h-16 w-16 items-center justify-center rounded-full border border-white/80 bg-white/55 text-rose-600 shadow-sm backdrop-blur-md transition hover:bg-white/85"
+                className="mx-auto flex h-16 w-16 items-center justify-center rounded-full border border-slate-700/80 bg-slate-900/75 text-slate-300 shadow-md backdrop-blur-md transition hover:border-cyan-400/50 hover:bg-slate-800/90 hover:text-cyan-300"
               >
                 <Delete className="h-5 w-5" />
               </motion.button>
@@ -319,12 +339,12 @@ export default function PasscodeScreen({
             <motion.button
               key={key}
               type="button"
-              whileTap={{ scale: 0.9, backgroundColor: "rgba(255,255,255,0.95)" }}
+              whileTap={{ scale: 0.9 }}
               onClick={() => handleDigit(key)}
-              className="mx-auto flex h-16 w-16 items-center justify-center rounded-full border border-white/85 bg-white/65 text-xl font-bold shadow-sm backdrop-blur-md transition hover:bg-white/90"
+              className="mx-auto flex h-16 w-16 items-center justify-center rounded-full border border-slate-700/80 bg-slate-900/80 text-xl font-bold shadow-md backdrop-blur-md transition hover:border-cyan-400/60 hover:bg-slate-800/95"
               style={{
                 color: primaryColor,
-                boxShadow: "0 6px 18px -6px rgba(233, 30, 140, 0.22)",
+                boxShadow: `0 6px 18px -6px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.08)`,
               }}
             >
               {key}

@@ -44,10 +44,10 @@ export default function TopBar({
             type="button"
             whileTap={{ scale: 0.94 }}
             onClick={onBack}
-            className="flex items-center gap-1.5 rounded-full border border-white/75 bg-white/65 px-3.5 py-1.5 text-xs font-semibold text-rose-700 shadow-sm backdrop-blur-md transition hover:bg-white/85"
+            className="flex items-center gap-1.5 rounded-full border border-slate-700/80 bg-slate-900/75 px-3.5 py-1.5 text-xs font-semibold text-slate-200 shadow-md backdrop-blur-md transition hover:border-cyan-400/50 hover:bg-slate-800/90"
             aria-label="Go back"
           >
-            <ArrowLeft className="h-3.5 w-3.5" />
+            <ArrowLeft className="h-3.5 w-3.5 text-cyan-300" />
             <span>Back</span>
           </motion.button>
         )}
@@ -56,7 +56,7 @@ export default function TopBar({
       {/* Right: Optional language pill & music toggle */}
       <div className="pointer-events-auto flex items-center gap-2">
         {showLanguagePill && languageLabel && (
-          <span className="flex items-center gap-1 rounded-full border border-white/75 bg-white/65 px-3 py-1.5 text-xs font-semibold text-rose-700 shadow-sm backdrop-blur-md">
+          <span className="flex items-center gap-1 rounded-full border border-slate-700/80 bg-slate-900/75 px-3 py-1.5 text-xs font-semibold text-cyan-200 shadow-md backdrop-blur-md">
             <Globe className="h-3.5 w-3.5 opacity-80" />
             <span>{languageLabel}</span>
           </span>
@@ -75,7 +75,7 @@ export default function TopBar({
                 : "Music toggle (no track configured)"
             }
             aria-label={isMusicPlaying ? "Mute background music" : "Play background music"}
-            className="relative flex h-9 w-9 items-center justify-center rounded-full border border-white/80 bg-white/70 shadow-sm backdrop-blur-md transition hover:bg-white/90"
+            className="relative flex h-9 w-9 items-center justify-center rounded-full border border-slate-700/80 bg-slate-900/80 shadow-md backdrop-blur-md transition hover:border-cyan-400/50 hover:bg-slate-800/90"
             style={{ color: primaryColor }}
           >
             {isMusicPlaying ? (
@@ -84,8 +84,8 @@ export default function TopBar({
                 <motion.span
                   className="absolute inset-0 rounded-full border"
                   style={{ borderColor: primaryColor }}
-                  animate={{ scale: [1, 1.35], opacity: [0.55, 0] }}
-                  transition={{ duration: 1.6, repeat: Infinity, ease: "easeOut" }}
+                  animate={{ scale: [1, 1.38], opacity: [0.65, 0] }}
+                  transition={{ duration: 1.5, repeat: Infinity, ease: "easeOut" }}
                 />
               </>
             ) : (

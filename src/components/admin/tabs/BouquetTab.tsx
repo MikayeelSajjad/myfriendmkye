@@ -22,7 +22,7 @@ export default function BouquetTab({ config, onChange }: BouquetTabProps) {
   const handleAddNote = () => {
     const newNote: LoveNote = {
       id: `ln-${Date.now()}`,
-      text: "I love you 💕",
+      text: "Stay legendary ⚡",
     };
     updateNotes([...bouquet.loveNotes, newNote]);
   };
@@ -48,42 +48,42 @@ export default function BouquetTab({ config, onChange }: BouquetTabProps) {
 
   return (
     <div className="space-y-6">
-      <FieldGroup label="Bouquet Screen Heading">
+      <FieldGroup label="Bro Crest Screen Heading">
         <TextInput
           value={bouquet.heading}
           onValueChange={(v) =>
             onChange({ ...config, bouquet: { ...bouquet, heading: v } })
           }
-          placeholder="Your Rose Bouquet 🌹"
+          placeholder="Bro Code & Aura ⚡"
         />
       </FieldGroup>
 
       <MediaUploadField
-        label="Custom Bouquet Image (Optional)"
-        hint="Leave blank to use the built-in illustrated red rose bouquet."
+        label="Custom Center Emblem Image (Optional)"
+        hint="Leave blank to use the built-in dark anime katanas & lightning crest."
         value={bouquet.bouquetImageUrl}
         onChange={(v) =>
           onChange({ ...config, bouquet: { ...bouquet, bouquetImageUrl: v } })
         }
       />
 
-      <div className="space-y-3 border-t border-rose-100 pt-5">
+      <div className="space-y-3 border-t border-slate-800 pt-5">
         <div className="flex items-center justify-between gap-2">
           <div>
-            <h2 className="text-base font-bold text-rose-900">
-              Floating Love-Note Pills ({bouquet.loveNotes.length})
+            <h2 className="text-base font-bold text-slate-100">
+              Floating Aura Badges ({bouquet.loveNotes.length})
             </h2>
-            <p className="text-xs text-rose-500/80">
-              Add, edit, reorder, or remove the sweet pills floating around the bouquet.
+            <p className="text-xs text-slate-400">
+              Add, edit, reorder, or remove the badges floating around the crest.
             </p>
           </div>
           <button
             type="button"
             onClick={handleAddNote}
-            className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-pink-500 px-3.5 py-2 text-xs font-bold text-white shadow-sm transition hover:bg-pink-600"
+            className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-cyan-500 px-3.5 py-2 text-xs font-bold text-slate-950 shadow-sm transition hover:bg-cyan-400"
           >
             <Plus className="h-3.5 w-3.5" />
-            <span>Add Note</span>
+            <span>Add Badge</span>
           </button>
         </div>
 
@@ -91,15 +91,15 @@ export default function BouquetTab({ config, onChange }: BouquetTabProps) {
           {bouquet.loveNotes.map((note, idx) => (
             <div
               key={note.id}
-              className="flex items-center gap-2 rounded-2xl border border-rose-100 bg-rose-50/40 p-2.5"
+              className="flex items-center gap-2 rounded-2xl border border-slate-800 bg-slate-950/60 p-2.5"
             >
-              <span className="w-6 text-center text-xs font-bold text-rose-400">
+              <span className="w-6 text-center text-xs font-bold text-cyan-400">
                 {idx + 1}
               </span>
               <TextInput
                 value={note.text}
                 onValueChange={(v) => handleEditNote(note.id, v)}
-                placeholder="Write a sweet note..."
+                placeholder="Write a hype note..."
               />
               <div className="flex shrink-0 items-center gap-1">
                 <button
@@ -107,7 +107,7 @@ export default function BouquetTab({ config, onChange }: BouquetTabProps) {
                   onClick={() => handleMove(idx, -1)}
                   disabled={idx === 0}
                   aria-label="Move up"
-                  className="rounded-lg border border-rose-200 bg-white p-2 text-rose-600 transition hover:bg-rose-50 disabled:opacity-35"
+                  className="rounded-lg border border-slate-700 bg-slate-900 p-2 text-slate-300 transition hover:bg-slate-800 disabled:opacity-35"
                 >
                   <ArrowUp className="h-3.5 w-3.5" />
                 </button>
@@ -116,7 +116,7 @@ export default function BouquetTab({ config, onChange }: BouquetTabProps) {
                   onClick={() => handleMove(idx, 1)}
                   disabled={idx === bouquet.loveNotes.length - 1}
                   aria-label="Move down"
-                  className="rounded-lg border border-rose-200 bg-white p-2 text-rose-600 transition hover:bg-rose-50 disabled:opacity-35"
+                  className="rounded-lg border border-slate-700 bg-slate-900 p-2 text-slate-300 transition hover:bg-slate-800 disabled:opacity-35"
                 >
                   <ArrowDown className="h-3.5 w-3.5" />
                 </button>
@@ -124,7 +124,7 @@ export default function BouquetTab({ config, onChange }: BouquetTabProps) {
                   type="button"
                   onClick={() => handleDelete(note.id)}
                   aria-label="Delete note"
-                  className="rounded-lg border border-rose-200 bg-white p-2 text-red-500 transition hover:bg-red-50"
+                  className="rounded-lg border border-slate-700 bg-slate-900 p-2 text-rose-400 transition hover:bg-rose-950/50"
                 >
                   <Trash2 className="h-3.5 w-3.5" />
                 </button>
@@ -133,8 +133,8 @@ export default function BouquetTab({ config, onChange }: BouquetTabProps) {
           ))}
 
           {bouquet.loveNotes.length === 0 && (
-            <p className="rounded-2xl border border-dashed border-rose-200 py-6 text-center text-xs text-rose-400">
-              No love notes yet. Click &ldquo;Add Note&rdquo; to create one.
+            <p className="rounded-2xl border border-dashed border-slate-700 py-6 text-center text-xs text-slate-500">
+              No badges yet. Click &ldquo;Add Badge&rdquo; to create one.
             </p>
           )}
         </div>

@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { motion } from "framer-motion";
 import { defaultConfig } from "@/lib/defaultConfig";
 import type { SiteConfig } from "@/lib/types";
 import DreamyBackground from "./DreamyBackground";
@@ -178,19 +178,20 @@ export default function BirthdayApp() {
 
   return (
     <div
-      className="min-h-[100dvh] w-full bg-gradient-to-br from-rose-100 via-pink-50 to-fuchsia-100 sm:flex sm:items-center sm:justify-center sm:p-4"
+      className="min-h-[100dvh] w-full bg-[#03050b] sm:flex sm:items-center sm:justify-center sm:p-4"
       style={
         {
           "--primary-color": primaryColor,
           "--secondary-color": secondaryColor,
+          backgroundImage: `radial-gradient(circle at 20% 20%, ${primaryColor}18 0%, transparent 42%), radial-gradient(circle at 80% 80%, ${secondaryColor}18 0%, transparent 42%)`,
         } as React.CSSProperties
       }
     >
-      {/* Mobile-first container: edge-to-edge on mobile, soft glowing rounded frame on desktop */}
+      {/* Mobile-first container: edge-to-edge on mobile, glowing dark anime frame on desktop */}
       <main
-        className="relative mx-auto flex min-h-[100dvh] w-full max-w-[430px] flex-col overflow-hidden sm:min-h-[calc(100dvh-2rem)] sm:rounded-[36px] sm:border sm:border-white/90"
+        className="relative mx-auto flex min-h-[100dvh] w-full max-w-[430px] flex-col overflow-hidden bg-[#070a14] sm:min-h-[calc(100dvh-2rem)] sm:rounded-[34px] sm:border sm:border-slate-700/60"
         style={{
-          boxShadow: `0 24px 70px -15px ${primaryColor}38, 0 0 0 1px rgba(255,255,255,0.6)`,
+          boxShadow: `0 24px 80px -14px ${primaryColor}35, 0 0 36px -12px ${secondaryColor}30, 0 0 0 1px rgba(148,163,184,0.16)`,
         }}
       >
         <DreamyBackground
@@ -201,35 +202,35 @@ export default function BirthdayApp() {
         {loading && (
           <div className="relative z-10 flex flex-1 flex-col items-center justify-center px-6 text-center">
             <motion.div
-              animate={{ scale: [1, 1.15, 1] }}
+              animate={{ scale: [1, 1.18, 1], rotate: [0, 6, -6, 0] }}
               transition={{ duration: 1.4, repeat: Infinity }}
-              className="mb-4 text-5xl"
+              className="mb-4 text-5xl drop-shadow-[0_0_16px_rgba(56,189,248,0.75)]"
             >
-              🎀
+              ⚡
             </motion.div>
             <p
-              className="font-dancing text-3xl"
+              className="font-dancing text-2xl font-bold tracking-wider uppercase"
               style={{ color: primaryColor }}
             >
-              Preparing your surprise…
+              Powering up surprise…
             </p>
           </div>
         )}
 
         {!loading && error && (
           <div className="relative z-10 flex flex-1 flex-col items-center justify-center gap-4 px-6 text-center">
-            <p className="text-4xl">💌</p>
+            <p className="text-4xl">⚔️</p>
             <h2
-              className="font-dancing text-3xl"
+              className="font-dancing text-2xl font-bold tracking-wide uppercase"
               style={{ color: primaryColor }}
             >
-              Couldn&apos;t open your surprise yet
+              Couldn&apos;t load the mission
             </h2>
-            <p className="text-sm text-rose-600/80">{error}</p>
+            <p className="text-sm text-slate-400">{error}</p>
             <button
               type="button"
               onClick={handleRetry}
-              className="rounded-full px-6 py-2.5 text-sm font-bold text-white shadow-md"
+              className="rounded-full px-6 py-2.5 text-sm font-bold text-white shadow-lg [text-shadow:0_1px_2px_rgba(0,0,0,0.45)]"
               style={{
                 background: `linear-gradient(135deg, ${primaryColor}, ${secondaryColor})`,
               }}
@@ -253,113 +254,110 @@ export default function BirthdayApp() {
               primaryColor={primaryColor}
             />
 
-            <AnimatePresence mode="wait" custom={direction}>
-              <motion.div
-                key={`${replayKey}-screen-${screen}`}
-                custom={direction}
-                variants={SCREEN_VARIANTS}
-                initial="enter"
-                animate="center"
-                exit="exit"
-                transition={{ duration: 0.36, ease: [0.22, 1, 0.36, 1] }}
-                className="relative z-10 flex flex-1 flex-col"
-              >
-                {screen === 1 && (
-                  <PasscodeScreen
-                    passcode={config.general.passcode}
-                    primaryColor={primaryColor}
-                    secondaryColor={secondaryColor}
-                    onFirstInteraction={handleFirstInteraction}
-                    onUnlock={() => {
-                      ensureAudioPlaying();
-                      goToScreen(2, 1);
-                    }}
-                  />
-                )}
+            <motion.div
+              key={`${replayKey}-screen-${screen}`}
+              custom={direction}
+              variants={SCREEN_VARIANTS}
+              initial="enter"
+              animate="center"
+              transition={{ duration: 0.34, ease: [0.22, 1, 0.36, 1] }}
+              className="relative z-10 flex flex-1 flex-col"
+            >
+              {screen === 1 && (
+                <PasscodeScreen
+                  passcode={config.general.passcode}
+                  primaryColor={primaryColor}
+                  secondaryColor={secondaryColor}
+                  onFirstInteraction={handleFirstInteraction}
+                  onUnlock={() => {
+                    ensureAudioPlaying();
+                    goToScreen(2, 1);
+                  }}
+                />
+              )}
 
-                {screen === 2 && (
-                  <WelcomeScreen
-                    recipientName={config.general.recipientName}
-                    welcomeImageUrl={config.general.welcomeImageUrl}
-                    primaryColor={primaryColor}
-                    secondaryColor={secondaryColor}
-                    onContinue={() => goToScreen(3, 1)}
-                  />
-                )}
+              {screen === 2 && (
+                <WelcomeScreen
+                  recipientName={config.general.recipientName}
+                  welcomeImageUrl={config.general.welcomeImageUrl}
+                  primaryColor={primaryColor}
+                  secondaryColor={secondaryColor}
+                  onContinue={() => goToScreen(3, 1)}
+                />
+              )}
 
-                {screen === 3 && (
-                  <BalloonsScreen
-                    heading={config.balloons.heading}
-                    words={config.balloons.words}
-                    primaryColor={primaryColor}
-                    secondaryColor={secondaryColor}
-                    onContinue={() => goToScreen(4, 1)}
-                  />
-                )}
+              {screen === 3 && (
+                <BalloonsScreen
+                  heading={config.balloons.heading}
+                  words={config.balloons.words}
+                  primaryColor={primaryColor}
+                  secondaryColor={secondaryColor}
+                  onContinue={() => goToScreen(4, 1)}
+                />
+              )}
 
-                {screen === 4 && (
-                  <CakeScreen
-                    heading={config.cake.heading}
-                    recipientName={config.general.recipientName}
-                    wishText={config.cake.wishText}
-                    primaryColor={primaryColor}
-                    secondaryColor={secondaryColor}
-                    onContinue={() => goToScreen(5, 1)}
-                  />
-                )}
+              {screen === 4 && (
+                <CakeScreen
+                  heading={config.cake.heading}
+                  recipientName={config.general.recipientName}
+                  wishText={config.cake.wishText}
+                  primaryColor={primaryColor}
+                  secondaryColor={secondaryColor}
+                  onContinue={() => goToScreen(5, 1)}
+                />
+              )}
 
-                {screen === 5 && (
-                  <BouquetScreen
-                    heading={config.bouquet.heading}
-                    bouquetImageUrl={config.bouquet.bouquetImageUrl}
-                    loveNotes={config.bouquet.loveNotes}
-                    primaryColor={primaryColor}
-                    secondaryColor={secondaryColor}
-                    onContinue={() => goToScreen(6, 1)}
-                  />
-                )}
+              {screen === 5 && (
+                <BouquetScreen
+                  heading={config.bouquet.heading}
+                  bouquetImageUrl={config.bouquet.bouquetImageUrl}
+                  loveNotes={config.bouquet.loveNotes}
+                  primaryColor={primaryColor}
+                  secondaryColor={secondaryColor}
+                  onContinue={() => goToScreen(6, 1)}
+                />
+              )}
 
-                {screen === 6 && (
-                  <PolaroidsScreen
-                    heading={config.polaroids.heading}
-                    subtitle={config.polaroids.subtitle}
-                    cards={config.polaroids.cards}
-                    primaryColor={primaryColor}
-                    secondaryColor={secondaryColor}
-                    onContinue={() => goToScreen(7, 1)}
-                  />
-                )}
+              {screen === 6 && (
+                <PolaroidsScreen
+                  heading={config.polaroids.heading}
+                  subtitle={config.polaroids.subtitle}
+                  cards={config.polaroids.cards}
+                  primaryColor={primaryColor}
+                  secondaryColor={secondaryColor}
+                  onContinue={() => goToScreen(7, 1)}
+                />
+              )}
 
-                {screen === 7 && (
-                  <LetterScreen
-                    heading={config.letter.heading}
-                    tapHint={config.letter.tapHint}
-                    greeting={config.letter.greeting}
-                    body={config.letter.body}
-                    signature={config.letter.signature}
-                    typingSpeed={config.letter.typingSpeed}
-                    primaryColor={primaryColor}
-                    secondaryColor={secondaryColor}
-                    onContinue={() => goToScreen(8, 1)}
-                  />
-                )}
+              {screen === 7 && (
+                <LetterScreen
+                  heading={config.letter?.heading ?? defaultConfig.letter.heading}
+                  tapHint={config.letter?.tapHint ?? defaultConfig.letter.tapHint}
+                  greeting={config.letter?.greeting ?? defaultConfig.letter.greeting}
+                  body={config.letter?.body ?? defaultConfig.letter.body}
+                  signature={config.letter?.signature ?? defaultConfig.letter.signature}
+                  typingSpeed={config.letter?.typingSpeed ?? defaultConfig.letter.typingSpeed}
+                  primaryColor={primaryColor}
+                  secondaryColor={secondaryColor}
+                  onContinue={() => goToScreen(8, 1)}
+                />
+              )}
 
-                {screen === 8 && (
-                  <FinaleScreen
-                    heading={config.finale.heading}
-                    tapHint={config.finale.tapHint}
-                    title={config.finale.title}
-                    message={config.finale.message}
-                    mediaUrl={config.finale.mediaUrl}
-                    ctaLabel={config.finale.ctaLabel}
-                    ctaUrl={config.finale.ctaUrl}
-                    primaryColor={primaryColor}
-                    secondaryColor={secondaryColor}
-                    onReplay={handleReplay}
-                  />
-                )}
-              </motion.div>
-            </AnimatePresence>
+              {screen === 8 && (
+                <FinaleScreen
+                  heading={config.finale?.heading ?? defaultConfig.finale.heading}
+                  tapHint={config.finale?.tapHint ?? defaultConfig.finale.tapHint}
+                  title={config.finale?.title ?? defaultConfig.finale.title}
+                  message={config.finale?.message ?? defaultConfig.finale.message}
+                  mediaUrl={config.finale?.mediaUrl ?? defaultConfig.finale.mediaUrl}
+                  ctaLabel={config.finale?.ctaLabel ?? defaultConfig.finale.ctaLabel}
+                  ctaUrl={config.finale?.ctaUrl ?? defaultConfig.finale.ctaUrl}
+                  primaryColor={primaryColor}
+                  secondaryColor={secondaryColor}
+                  onReplay={handleReplay}
+                />
+              )}
+            </motion.div>
           </>
         )}
       </main>

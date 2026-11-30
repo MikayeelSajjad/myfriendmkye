@@ -12,46 +12,46 @@ interface BalloonsScreenProps {
   onContinue: () => void;
 }
 
-const BALLOON_STYLES = [
+const ORB_STYLES = [
   {
     id: 0,
-    label: "Blue balloon",
-    body: "#93c5fd",
-    highlight: "#dbeafe",
-    shade: "#60a5fa",
+    label: "Cyan Spirit Orb",
+    core: "#38bdf8",
+    highlight: "#e0f2fe",
+    shade: "#0369a1",
     xFloat: [0, -5, 0],
     yFloat: [0, -10, 0],
-    duration: 3.4,
+    duration: 3.3,
   },
   {
     id: 1,
-    label: "Pink balloon",
-    body: "#f9a8d4",
-    highlight: "#fce7f3",
-    shade: "#f472b6",
+    label: "Shadow Violet Orb",
+    core: "#a855f7",
+    highlight: "#f3e8ff",
+    shade: "#6b21a8",
     xFloat: [0, 5, 0],
     yFloat: [0, -13, 0],
-    duration: 3.9,
+    duration: 3.8,
   },
   {
     id: 2,
-    label: "Green balloon",
-    body: "#86efac",
-    highlight: "#dcfce7",
-    shade: "#4ade80",
+    label: "Crimson Flame Orb",
+    core: "#f43f5e",
+    highlight: "#ffe4e6",
+    shade: "#9f1239",
     xFloat: [0, -4, 0],
     yFloat: [0, -11, 0],
-    duration: 3.6,
+    duration: 3.5,
   },
   {
     id: 3,
-    label: "Lavender balloon",
-    body: "#d8b4fe",
-    highlight: "#f3e8ff",
-    shade: "#c084fc",
+    label: "Emerald Wind Orb",
+    core: "#10b981",
+    highlight: "#d1fae5",
+    shade: "#065f46",
     xFloat: [0, 6, 0],
     yFloat: [0, -12, 0],
-    duration: 4.1,
+    duration: 4.0,
   },
 ];
 
@@ -81,14 +81,14 @@ export default function BalloonsScreen({
     const y = (rect.top + rect.height / 2) / window.innerHeight;
 
     confetti({
-      particleCount: 28,
-      spread: 55,
-      startVelocity: 24,
+      particleCount: 32,
+      spread: 60,
+      startVelocity: 26,
       origin: { x, y },
       colors: [
-        BALLOON_STYLES[idx].body,
-        BALLOON_STYLES[idx].highlight,
-        "#fde047",
+        ORB_STYLES[idx].core,
+        ORB_STYLES[idx].highlight,
+        "#facc15",
         "#ffffff",
       ],
     });
@@ -100,31 +100,34 @@ export default function BalloonsScreen({
       <div className="w-full space-y-2">
         <div className="flex justify-end">
           <span
-            className="rounded-full border border-white/80 bg-white/75 px-3.5 py-1 text-xs font-bold shadow-xs backdrop-blur-md"
+            className="rounded-full border border-slate-700/80 bg-slate-900/80 px-3.5 py-1 text-xs font-bold shadow-md backdrop-blur-md"
             style={{ color: primaryColor }}
           >
-            {poppedCount}/4 Popped 🎈
+            {poppedCount}/4 Unlocked ⚡
           </span>
         </div>
 
         <motion.h1
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
-          className="font-dancing text-4xl leading-snug sm:text-5xl"
-          style={{ color: primaryColor }}
+          className="font-dancing text-3xl font-bold leading-snug sm:text-4xl"
+          style={{
+            color: primaryColor,
+            textShadow: `0 0 20px ${primaryColor}40`,
+          }}
         >
           {heading}
         </motion.h1>
-        <p className="text-sm font-medium text-rose-500/85">
+        <p className="text-sm font-medium text-slate-400">
           {allPopped
-            ? "Every word is true 💕"
-            : "Tap each balloon to reveal a hidden message"}
+            ? "Full power unlocked 🔥"
+            : "Tap each spirit orb to reveal a hidden word"}
         </p>
       </div>
 
-      {/* 4 Balloons Grid */}
+      {/* 4 Anime Energy Orbs / Balloons Grid */}
       <div className="my-4 grid w-full max-w-[340px] grid-cols-2 gap-x-4 gap-y-5">
-        {BALLOON_STYLES.map((b, idx) => {
+        {ORB_STYLES.map((b, idx) => {
           const isPopped = popped[idx];
           const word = words[idx] || "";
 
@@ -138,7 +141,7 @@ export default function BalloonsScreen({
                   <motion.button
                     key="balloon"
                     type="button"
-                    aria-label={`Pop ${b.label}`}
+                    aria-label={`Burst ${b.label}`}
                     onClick={(e) => handlePop(idx, e)}
                     animate={{
                       y: b.yFloat,
@@ -149,60 +152,83 @@ export default function BalloonsScreen({
                       repeat: Infinity,
                       ease: "easeInOut",
                     }}
-                    whileHover={{ scale: 1.06 }}
+                    whileHover={{ scale: 1.08 }}
                     whileTap={{ scale: 1.18 }}
                     exit={{
-                      scale: [1, 1.35, 0],
-                      opacity: [1, 0.8, 0],
+                      scale: [1, 1.4, 0],
+                      opacity: [1, 0.85, 0],
                       transition: { duration: 0.28 },
                     }}
                     className="group relative flex cursor-pointer flex-col items-center focus:outline-none"
                   >
                     <svg
                       viewBox="0 0 110 155"
-                      className="h-40 w-28 drop-shadow-md transition-transform"
+                      className="h-40 w-28 transition-transform"
+                      style={{
+                        filter: `drop-shadow(0 0 14px ${b.core}65)`,
+                      }}
                     >
                       <defs>
                         <radialGradient
-                          id={`balloonGrad-${b.id}`}
+                          id={`orbGrad-${b.id}`}
                           cx="35%"
                           cy="30%"
                           r="68%"
                         >
                           <stop offset="0%" stopColor={b.highlight} />
-                          <stop offset="55%" stopColor={b.body} />
+                          <stop offset="50%" stopColor={b.core} />
                           <stop offset="100%" stopColor={b.shade} />
                         </radialGradient>
                       </defs>
 
-                      {/* Balloon body */}
-                      <path
-                        d="M55 8 C82 8 98 29 98 56 C98 85 75 106 55 112 C35 106 12 85 12 56 C12 29 28 8 55 8 Z"
-                        fill={`url(#balloonGrad-${b.id})`}
+                      {/* Orbital Energy Ring */}
+                      <ellipse
+                        cx="55"
+                        cy="60"
+                        rx="50"
+                        ry="16"
+                        transform="rotate(-18 55 60)"
+                        fill="none"
+                        stroke={b.highlight}
+                        strokeWidth="1.6"
+                        strokeDasharray="6 4"
+                        opacity="0.65"
                       />
-                      {/* Glossy watercolor highlight */}
+
+                      {/* Spirit Balloon / Orb Body */}
+                      <path
+                        d="M55 10 C82 10 96 31 96 57 C96 85 74 106 55 112 C36 106 14 85 14 57 C14 31 28 10 55 10 Z"
+                        fill={`url(#orbGrad-${b.id})`}
+                      />
+                      {/* Anime Core Emblem inside orb */}
+                      <path
+                        d="M55 42 L59 54 L71 58 L59 62 L55 74 L51 62 L39 58 L51 54 Z"
+                        fill="#ffffff"
+                        opacity="0.7"
+                      />
+                      {/* Sharp Specular Highlight */}
                       <ellipse
                         cx="36"
                         cy="36"
-                        rx="11"
-                        ry="18"
+                        rx="10"
+                        ry="16"
                         transform="rotate(-22 36 36)"
                         fill="white"
-                        opacity="0.52"
+                        opacity="0.55"
                       />
-                      <circle cx="29" cy="57" r="3.5" fill="white" opacity="0.45" />
                       {/* Knot */}
                       <polygon
                         points="50,111 60,111 55,118"
                         fill={b.shade}
                       />
-                      {/* Curled ribbon */}
+                      {/* Energy tether */}
                       <path
                         d="M55 118 Q44 128 57 136 Q67 143 52 152"
                         fill="none"
-                        stroke={b.shade}
+                        stroke={b.core}
                         strokeWidth="2.3"
                         strokeLinecap="round"
+                        opacity="0.85"
                       />
                     </svg>
                   </motion.button>
@@ -212,11 +238,15 @@ export default function BalloonsScreen({
                     initial={{ scale: 0.4, opacity: 0, rotate: -6 }}
                     animate={{ scale: 1, opacity: 1, rotate: 0 }}
                     transition={{ type: "spring", stiffness: 280, damping: 16 }}
-                    className="flex flex-col items-center justify-center rounded-3xl border border-white/90 bg-white/75 px-5 py-4 shadow-md backdrop-blur-md"
+                    className="flex flex-col items-center justify-center rounded-2xl border bg-slate-900/85 px-5 py-4 shadow-lg backdrop-blur-md"
+                    style={{
+                      borderColor: `${b.core}85`,
+                      boxShadow: `0 0 22px -6px ${b.core}80`,
+                    }}
                   >
                     <span
-                      className="font-dancing text-3xl sm:text-4xl"
-                      style={{ color: primaryColor }}
+                      className="font-dancing text-2xl font-bold sm:text-3xl"
+                      style={{ color: b.highlight }}
                     >
                       {word}
                     </span>
@@ -238,12 +268,15 @@ export default function BalloonsScreen({
               transition={{ duration: 0.45 }}
               className="w-full space-y-4"
             >
-              <div className="rounded-3xl border border-white/90 bg-white/80 px-5 py-3 shadow-sm backdrop-blur-md">
+              <div
+                className="rounded-2xl border bg-slate-900/85 px-5 py-3 shadow-lg backdrop-blur-md"
+                style={{ borderColor: `${primaryColor}50` }}
+              >
                 <p
-                  className="font-dancing text-2xl sm:text-3xl"
+                  className="font-dancing text-xl font-bold sm:text-2xl"
                   style={{ color: primaryColor }}
                 >
-                  &ldquo;{words.join(" ")}&rdquo; 💖
+                  &ldquo;{words.join(" ")}&rdquo; ⚡
                 </p>
               </div>
 
@@ -252,10 +285,10 @@ export default function BalloonsScreen({
                 whileHover={{ scale: 1.03 }}
                 whileTap={{ scale: 0.95 }}
                 onClick={onContinue}
-                className="w-full max-w-[260px] rounded-full px-8 py-3.5 text-base font-bold text-white shadow-lg"
+                className="w-full max-w-[260px] rounded-full px-8 py-3.5 text-base font-bold text-white shadow-lg [text-shadow:0_1px_2px_rgba(0,0,0,0.45)]"
                 style={{
                   background: `linear-gradient(135deg, ${primaryColor}, ${secondaryColor})`,
-                  boxShadow: `0 10px 24px -6px ${primaryColor}70`,
+                  boxShadow: `0 10px 26px -6px ${primaryColor}75`,
                 }}
               >
                 Continue →

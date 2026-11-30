@@ -23,7 +23,7 @@ export default function PolaroidsTab({ config, onChange }: PolaroidsTabProps) {
     const newCard: PolaroidCard = {
       id: `pc-${Date.now()}`,
       imageUrl: "",
-      caption: "Sweet memory ✨",
+      caption: "Epic moment ⚡",
     };
     updateCards([...polaroids.cards, newCard]);
   };
@@ -53,13 +53,13 @@ export default function PolaroidsTab({ config, onChange }: PolaroidsTabProps) {
   return (
     <div className="space-y-6">
       <div className="grid gap-4 sm:grid-cols-2">
-        <FieldGroup label="Polaroids Heading">
+        <FieldGroup label="Arc Highlights Heading">
           <TextInput
             value={polaroids.heading}
             onValueChange={(v) =>
               onChange({ ...config, polaroids: { ...polaroids, heading: v } })
             }
-            placeholder="Our Memories 📸"
+            placeholder="Arc Highlights 📸"
           />
         </FieldGroup>
 
@@ -69,28 +69,28 @@ export default function PolaroidsTab({ config, onChange }: PolaroidsTabProps) {
             onValueChange={(v) =>
               onChange({ ...config, polaroids: { ...polaroids, subtitle: v } })
             }
-            placeholder="(Swipe the cards)"
+            placeholder="Swipe through the squad memories"
           />
         </FieldGroup>
       </div>
 
-      <div className="space-y-3 border-t border-rose-100 pt-5">
+      <div className="space-y-3 border-t border-slate-800 pt-5">
         <div className="flex items-center justify-between gap-2">
           <div>
-            <h2 className="text-base font-bold text-rose-900">
-              Polaroid Cards ({polaroids.cards.length})
+            <h2 className="text-base font-bold text-slate-100">
+              Collector Cards ({polaroids.cards.length})
             </h2>
-            <p className="text-xs text-rose-500/80">
+            <p className="text-xs text-slate-400">
               Paste an image URL or upload photos (auto-compressed client-side to lightweight WebP).
             </p>
           </div>
           <button
             type="button"
             onClick={handleAddCard}
-            className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-pink-500 px-3.5 py-2 text-xs font-bold text-white shadow-sm transition hover:bg-pink-600"
+            className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-cyan-500 px-3.5 py-2 text-xs font-bold text-slate-950 shadow-sm transition hover:bg-cyan-400"
           >
             <Plus className="h-3.5 w-3.5" />
-            <span>Add Polaroid</span>
+            <span>Add Card</span>
           </button>
         </div>
 
@@ -98,10 +98,10 @@ export default function PolaroidsTab({ config, onChange }: PolaroidsTabProps) {
           {polaroids.cards.map((card, idx) => (
             <div
               key={card.id}
-              className="space-y-3 rounded-2xl border border-rose-200/80 bg-rose-50/40 p-4"
+              className="space-y-3 rounded-2xl border border-slate-800 bg-slate-950/60 p-4"
             >
               <div className="flex items-center justify-between">
-                <span className="rounded-full bg-white px-3 py-0.5 text-xs font-bold text-pink-600 shadow-2xs">
+                <span className="rounded-full border border-cyan-500/30 bg-cyan-950/60 px-3 py-0.5 text-xs font-bold text-cyan-300">
                   Card #{idx + 1}
                 </span>
                 <div className="flex items-center gap-1">
@@ -110,7 +110,7 @@ export default function PolaroidsTab({ config, onChange }: PolaroidsTabProps) {
                     onClick={() => handleMove(idx, -1)}
                     disabled={idx === 0}
                     aria-label="Move card up"
-                    className="rounded-lg border border-rose-200 bg-white p-1.5 text-rose-600 transition hover:bg-rose-50 disabled:opacity-35"
+                    className="rounded-lg border border-slate-700 bg-slate-900 p-1.5 text-slate-300 transition hover:bg-slate-800 disabled:opacity-35"
                   >
                     <ArrowUp className="h-3.5 w-3.5" />
                   </button>
@@ -119,7 +119,7 @@ export default function PolaroidsTab({ config, onChange }: PolaroidsTabProps) {
                     onClick={() => handleMove(idx, 1)}
                     disabled={idx === polaroids.cards.length - 1}
                     aria-label="Move card down"
-                    className="rounded-lg border border-rose-200 bg-white p-1.5 text-rose-600 transition hover:bg-rose-50 disabled:opacity-35"
+                    className="rounded-lg border border-slate-700 bg-slate-900 p-1.5 text-slate-300 transition hover:bg-slate-800 disabled:opacity-35"
                   >
                     <ArrowDown className="h-3.5 w-3.5" />
                   </button>
@@ -127,24 +127,24 @@ export default function PolaroidsTab({ config, onChange }: PolaroidsTabProps) {
                     type="button"
                     onClick={() => handleDelete(card.id)}
                     aria-label="Delete card"
-                    className="rounded-lg border border-rose-200 bg-white p-1.5 text-red-500 transition hover:bg-red-50"
+                    className="rounded-lg border border-slate-700 bg-slate-900 p-1.5 text-rose-400 transition hover:bg-rose-950/50"
                   >
                     <Trash2 className="h-3.5 w-3.5" />
                   </button>
                 </div>
               </div>
 
-              <FieldGroup label="Handwritten Caption">
+              <FieldGroup label="Card Caption">
                 <TextInput
                   value={card.caption}
                   onValueChange={(v) => handleUpdateCard(card.id, { caption: v })}
-                  placeholder="Happy Birthday! 🎂"
+                  placeholder="Level Up Day! ⚡"
                 />
               </FieldGroup>
 
               <MediaUploadField
                 label="Photo (URL or Device Upload)"
-                hint="Leave empty to display a cute pastel placeholder card."
+                hint="Leave empty to display a dark anime neon placeholder card."
                 value={card.imageUrl}
                 onChange={(v) => handleUpdateCard(card.id, { imageUrl: v })}
               />
@@ -152,8 +152,8 @@ export default function PolaroidsTab({ config, onChange }: PolaroidsTabProps) {
           ))}
 
           {polaroids.cards.length === 0 && (
-            <p className="rounded-2xl border border-dashed border-rose-200 py-6 text-center text-xs text-rose-400">
-              No Polaroid cards yet. Click &ldquo;Add Polaroid&rdquo; to add your first memory.
+            <p className="rounded-2xl border border-dashed border-slate-700 py-6 text-center text-xs text-slate-500">
+              No cards yet. Click &ldquo;Add Card&rdquo; to add your first highlight.
             </p>
           )}
         </div>

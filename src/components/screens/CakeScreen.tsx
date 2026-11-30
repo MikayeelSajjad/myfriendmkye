@@ -81,7 +81,7 @@ export default function CakeScreen({
       !navigator.mediaDevices ||
       !navigator.mediaDevices.getUserMedia
     ) {
-      setMicError("Microphone isn't supported here — tap the candle instead!");
+      setMicError("Microphone isn't supported here — tap the flame instead!");
       return;
     }
 
@@ -131,7 +131,7 @@ export default function CakeScreen({
 
       rafRef.current = requestAnimationFrame(tick);
     } catch {
-      setMicError("Mic permission declined — no worries, just tap the candle!");
+      setMicError("Mic permission declined — no worries, just tap the flame!");
       cleanupMic();
     }
   };
@@ -145,24 +145,27 @@ export default function CakeScreen({
         className="space-y-1.5"
       >
         {heading && (
-          <span className="inline-block rounded-full border border-white/80 bg-white/70 px-3.5 py-0.5 text-xs font-semibold text-rose-500 shadow-xs backdrop-blur-sm">
+          <span className="inline-block rounded-full border border-cyan-400/35 bg-slate-900/80 px-3.5 py-0.5 text-xs font-bold tracking-wider text-cyan-300 uppercase shadow-md backdrop-blur-sm">
             {heading}
           </span>
         )}
         <h1
-          className="font-dancing text-4xl leading-snug sm:text-5xl"
-          style={{ color: primaryColor }}
+          className="font-dancing text-3xl font-bold leading-snug sm:text-4xl"
+          style={{
+            color: primaryColor,
+            textShadow: `0 0 20px ${primaryColor}40`,
+          }}
         >
-          Blow the candle, {recipientName}
+          Blow the flame, {recipientName}
         </h1>
-        <p className="text-sm font-medium text-rose-500/85">
+        <p className="text-sm font-medium text-slate-400">
           {blown
-            ? "Wish sent up to the stars ✨"
+            ? "Wish launched into orbit ✨"
             : "Blow into your mic or tap the candle flame"}
         </p>
       </motion.div>
 
-      {/* Cake Illustration */}
+      {/* Dark Cyber-Anime Cake Illustration */}
       <div className="relative my-4 flex items-center justify-center">
         <button
           type="button"
@@ -176,14 +179,14 @@ export default function CakeScreen({
             {!blown && (
               <motion.div
                 exit={{ opacity: 0, scale: 0.4 }}
-                animate={{ scale: [1, 1.12, 1], opacity: [0.45, 0.7, 0.45] }}
+                animate={{ scale: [1, 1.16, 1], opacity: [0.55, 0.85, 0.55] }}
                 transition={{ duration: 1.4, repeat: Infinity }}
-                className="pointer-events-none absolute top-0 left-1/2 h-28 w-28 -translate-x-1/2 rounded-full bg-amber-300/40 blur-2xl"
+                className="pointer-events-none absolute top-0 left-1/2 h-28 w-28 -translate-x-1/2 rounded-full bg-amber-400/45 blur-2xl"
               />
             )}
           </AnimatePresence>
 
-          <svg viewBox="0 0 280 280" className="h-auto w-full drop-shadow-lg">
+          <svg viewBox="0 0 280 280" className="h-auto w-full drop-shadow-[0_14px_24px_rgba(0,0,0,0.75)]">
             {/* Rising wispy smoke when blown */}
             {blown && (
               <g>
@@ -192,7 +195,7 @@ export default function CakeScreen({
                     key={i}
                     d="M140 72 Q132 56 144 42 Q154 28 138 12"
                     fill="none"
-                    stroke="#cbd5e1"
+                    stroke="#94a3b8"
                     strokeWidth="3.5"
                     strokeLinecap="round"
                     initial={{ opacity: 0.85, y: 6, scaleY: 0.4 }}
@@ -214,7 +217,7 @@ export default function CakeScreen({
                 >
                   {/* Outer flame */}
                   <motion.path
-                    d="M140 34 C149 50 151 64 140 74 C129 64 131 50 140 34 Z"
+                    d="M140 32 C150 50 152 64 140 74 C128 64 130 50 140 32 Z"
                     fill="#fb923c"
                     animate={{
                       scaleX: [1, 0.9, 1.08, 0.96, 1],
@@ -242,43 +245,41 @@ export default function CakeScreen({
               y1="72"
               x2="140"
               y2="82"
-              stroke="#475569"
+              stroke="#cbd5e1"
               strokeWidth="3"
               strokeLinecap="round"
             />
 
-            {/* Striped Pastel Candle */}
-            <rect x="131" y="80" width="18" height="46" rx="5" fill="#fde68a" />
-            <path d="M131 92 L149 86 L149 93 L131 99 Z" fill="#f472b6" opacity="0.7" />
-            <path d="M131 108 L149 102 L149 109 L131 115 Z" fill="#f472b6" opacity="0.7" />
+            {/* Striped Cyber Candle */}
+            <rect x="131" y="80" width="18" height="46" rx="5" fill="#1e293b" stroke={primaryColor} strokeWidth="1.5" />
+            <path d="M131 92 L149 86 L149 93 L131 99 Z" fill={primaryColor} opacity="0.85" />
+            <path d="M131 108 L149 102 L149 109 L131 115 Z" fill={secondaryColor} opacity="0.85" />
 
-            {/* Top Cake Tier */}
-            <rect x="74" y="124" width="132" height="52" rx="14" fill="#fbcfe8" />
-            {/* White Frosting Drips (top tier) */}
+            {/* Top Cake Tier (Midnight Obsidian + Neon Frosting) */}
+            <rect x="74" y="124" width="132" height="52" rx="14" fill="#1e293b" stroke="#334155" strokeWidth="2" />
             <path
               d="M74 138 Q86 156 98 138 Q110 156 122 138 Q134 156 146 138 Q158 156 170 138 Q182 156 194 138 Q200 146 206 138 L206 130 Q206 120 194 120 L86 120 Q74 120 74 130 Z"
-              fill="#ffffff"
+              fill={primaryColor}
             />
 
-            {/* Bottom Cake Tier */}
-            <rect x="46" y="170" width="188" height="62" rx="16" fill="#f472b6" />
-            {/* Frosting wave (bottom tier) */}
+            {/* Bottom Cake Tier (Deep Slate Indigo + Violet Frosting) */}
+            <rect x="46" y="170" width="188" height="62" rx="16" fill="#0f172a" stroke="#334155" strokeWidth="2" />
             <path
               d="M46 184 Q62 200 78 184 Q94 200 110 184 Q126 200 142 184 Q158 200 174 184 Q190 200 206 184 Q220 200 234 184 L234 174 Q234 166 222 166 L58 166 Q46 166 46 174 Z"
-              fill="#fff1f2"
+              fill={secondaryColor}
             />
 
-            {/* Decorative Sprinkles & Strawberries */}
-            <circle cx="94" cy="210" r="4" fill="#fde047" />
-            <circle cx="140" cy="214" r="4" fill="#a5f3fc" />
-            <circle cx="186" cy="208" r="4" fill="#fef08a" />
-            <circle cx="116" cy="158" r="3" fill="#fb7185" />
-            <circle cx="164" cy="158" r="3" fill="#a78bfa" />
+            {/* Neon Energy Sparks / Sprinkles */}
+            <circle cx="94" cy="210" r="4" fill="#facc15" />
+            <circle cx="140" cy="214" r="4" fill={primaryColor} />
+            <circle cx="186" cy="208" r="4" fill="#34d399" />
+            <circle cx="116" cy="158" r="3" fill="#facc15" />
+            <circle cx="164" cy="158" r="3" fill="#e2e8f0" />
 
-            {/* Cake Stand / Plate */}
-            <ellipse cx="140" cy="236" rx="112" ry="14" fill="#ffffff" />
-            <rect x="122" y="242" width="36" height="14" rx="4" fill="#fce7f3" />
-            <ellipse cx="140" cy="258" rx="54" ry="8" fill="#fbcfe8" />
+            {/* Dark Metallic Cake Stand */}
+            <ellipse cx="140" cy="236" rx="112" ry="14" fill="#1e293b" stroke={primaryColor} strokeWidth="1.8" />
+            <rect x="122" y="242" width="36" height="14" rx="4" fill="#0f172a" />
+            <ellipse cx="140" cy="258" rx="54" ry="8" fill="#1e293b" />
           </svg>
         </button>
       </div>
@@ -291,10 +292,10 @@ export default function CakeScreen({
             whileTap={{ scale: 0.95 }}
             onClick={triggerBlowOut}
             disabled={blown}
-            className="w-full max-w-[260px] rounded-full px-8 py-3.5 text-base font-bold text-white shadow-lg transition disabled:opacity-50"
+            className="w-full max-w-[260px] rounded-full px-8 py-3.5 text-base font-bold text-white shadow-lg transition disabled:opacity-50 [text-shadow:0_1px_2px_rgba(0,0,0,0.45)]"
             style={{
               background: `linear-gradient(135deg, ${primaryColor}, ${secondaryColor})`,
-              boxShadow: `0 10px 24px -6px ${primaryColor}70`,
+              boxShadow: `0 10px 26px -6px ${primaryColor}75`,
             }}
           >
             Tap to Blow 💨
@@ -304,16 +305,16 @@ export default function CakeScreen({
             type="button"
             onClick={toggleMicrophone}
             disabled={blown}
-            className="flex items-center gap-2 rounded-full border border-white/85 bg-white/70 px-5 py-2 text-xs font-semibold text-rose-600 shadow-xs backdrop-blur-md transition hover:bg-white/90 disabled:opacity-40"
+            className="flex items-center gap-2 rounded-full border border-slate-700/80 bg-slate-900/80 px-5 py-2 text-xs font-semibold text-slate-300 shadow-md backdrop-blur-md transition hover:border-cyan-400/50 hover:bg-slate-800/90 disabled:opacity-40"
           >
             {micActive ? (
               <>
-                <Mic className="h-3.5 w-3.5 animate-pulse text-emerald-500" />
+                <Mic className="h-3.5 w-3.5 animate-pulse text-emerald-400" />
                 <span>Listening… Blow now! ({micLevel}%)</span>
               </>
             ) : (
               <>
-                <MicOff className="h-3.5 w-3.5 opacity-75" />
+                <MicOff className="h-3.5 w-3.5 text-cyan-400 opacity-85" />
                 <span>Or enable microphone to blow</span>
               </>
             )}
@@ -321,11 +322,11 @@ export default function CakeScreen({
         </div>
 
         {micError && (
-          <p className="text-xs font-medium text-rose-500">{micError}</p>
+          <p className="text-xs font-medium text-rose-400">{micError}</p>
         )}
       </div>
 
-      {/* Dreamy "Make a wish" overlay after candle is blown */}
+      {/* Midnight Anime Wish Overlay after candle is blown */}
       <AnimatePresence>
         {blown && (
           <motion.div
@@ -334,7 +335,7 @@ export default function CakeScreen({
             exit={{ opacity: 0 }}
             transition={{ duration: 0.6 }}
             onClick={onContinue}
-            className="fixed inset-0 z-40 flex cursor-pointer flex-col items-center justify-center bg-rose-950/70 px-8 text-center backdrop-blur-md"
+            className="fixed inset-0 z-40 flex cursor-pointer flex-col items-center justify-center bg-[#03050d]/85 px-8 text-center backdrop-blur-md"
           >
             <motion.div
               initial={{ scale: 0.88, opacity: 0, y: 12 }}
@@ -343,10 +344,13 @@ export default function CakeScreen({
               className="max-w-xs space-y-4"
             >
               <Sparkles className="mx-auto h-9 w-9 text-amber-300 animate-pulse" />
-              <p className="font-dancing text-4xl leading-snug text-white drop-shadow-md">
+              <p
+                className="font-dancing text-3xl font-bold leading-snug text-white sm:text-4xl"
+                style={{ textShadow: `0 0 24px ${primaryColor}80` }}
+              >
                 {wishText}
               </p>
-              <p className="text-xs font-medium tracking-wider text-pink-200/80 uppercase">
+              <p className="text-xs font-semibold tracking-widest text-cyan-300/80 uppercase">
                 Tap anywhere to continue
               </p>
             </motion.div>

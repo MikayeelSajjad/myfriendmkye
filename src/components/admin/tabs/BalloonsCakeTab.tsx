@@ -8,11 +8,11 @@ interface BalloonsCakeTabProps {
   onChange: (next: SiteConfig) => void;
 }
 
-const BALLOON_LABELS = [
-  "Blue Balloon Word",
-  "Pink Balloon Word",
-  "Green Balloon Word",
-  "Lavender Balloon Word",
+const ORB_LABELS = [
+  "Cyan Orb Word",
+  "Violet Orb Word",
+  "Crimson Orb Word",
+  "Emerald Orb Word",
 ];
 
 export default function BalloonsCakeTab({
@@ -40,29 +40,29 @@ export default function BalloonsCakeTab({
 
   return (
     <div className="space-y-8">
-      {/* Balloons Section */}
+      {/* Spirit Orbs Section */}
       <section className="space-y-4">
         <div>
-          <h2 className="text-base font-bold text-rose-900">
-            Screen 3 — Pop All 4 Balloons
+          <h2 className="text-base font-bold text-slate-100">
+            Screen 3 — Burst All 4 Spirit Orbs
           </h2>
-          <p className="text-xs text-rose-500/80">
-            Each balloon pops to reveal one word, forming a complete phrase at the end.
+          <p className="text-xs text-slate-400">
+            Each orb bursts to reveal one power word, forming a full phrase at the end.
           </p>
         </div>
 
-        <FieldGroup label="Balloons Screen Heading">
+        <FieldGroup label="Orbs Screen Heading">
           <TextInput
             value={balloons.heading}
             onValueChange={(v) =>
               onChange({ ...config, balloons: { ...balloons, heading: v } })
             }
-            placeholder="A little something for you…"
+            placeholder="Unlock Your Power-Ups…"
           />
         </FieldGroup>
 
         <div className="grid gap-3 sm:grid-cols-2">
-          {BALLOON_LABELS.map((label, idx) => (
+          {ORB_LABELS.map((label, idx) => (
             <FieldGroup key={label} label={label}>
               <TextInput
                 value={balloons.words[idx] ?? ""}
@@ -73,7 +73,7 @@ export default function BalloonsCakeTab({
           ))}
         </div>
 
-        <div className="rounded-xl border border-pink-100 bg-pink-50/70 px-4 py-2.5 text-xs text-rose-700">
+        <div className="rounded-xl border border-cyan-500/30 bg-cyan-950/30 px-4 py-2.5 text-xs text-cyan-200">
           Combined phrase preview:{" "}
           <span className="font-semibold">
             &ldquo;{balloons.words.join(" ")}&rdquo;
@@ -82,13 +82,13 @@ export default function BalloonsCakeTab({
       </section>
 
       {/* Cake Section */}
-      <section className="space-y-4 border-t border-rose-100 pt-6">
+      <section className="space-y-4 border-t border-slate-800 pt-6">
         <div>
-          <h2 className="text-base font-bold text-rose-900">
-            Screen 4 — Blow the Candle
+          <h2 className="text-base font-bold text-slate-100">
+            Screen 4 — Blow the Flame
           </h2>
-          <p className="text-xs text-rose-500/80">
-            Customize the badge and dreamy wish message shown after the flame goes out.
+          <p className="text-xs text-slate-400">
+            Customize the badge and wish message shown after the flame goes out.
           </p>
         </div>
 
@@ -98,7 +98,7 @@ export default function BalloonsCakeTab({
             onValueChange={(v) =>
               onChange({ ...config, cake: { ...cake, heading: v } })
             }
-            placeholder="Make a Wish 🎂"
+            placeholder="Level Up Day ⚡"
           />
         </FieldGroup>
 
@@ -108,7 +108,7 @@ export default function BalloonsCakeTab({
             onValueChange={(v) =>
               onChange({ ...config, cake: { ...cake, wishText: v } })
             }
-            placeholder="Close your eyes & make a wish"
+            placeholder="Make your next arc legendary"
           />
         </FieldGroup>
       </section>

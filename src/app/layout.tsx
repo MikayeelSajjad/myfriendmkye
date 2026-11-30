@@ -1,28 +1,31 @@
 import type { Metadata } from "next";
-import { Dancing_Script, Caveat, Quicksand } from "next/font/google";
+import { Chakra_Petch, Kalam, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 
-const dancingScript = Dancing_Script({
+const chakraPetch = Chakra_Petch({
   subsets: ["latin"],
-  variable: "--font-dancing",
+  weight: ["500", "600", "700"],
+  variable: "--font-anime",
   display: "swap",
 });
 
-const caveat = Caveat({
+const kalam = Kalam({
   subsets: ["latin"],
-  variable: "--font-caveat",
+  weight: ["400", "700"],
+  variable: "--font-hand",
   display: "swap",
 });
 
-const quicksand = Quicksand({
+const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
-  variable: "--font-quicksand",
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-sans-main",
   display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "Happy Birthday 🎂",
-  description: "A birthday surprise just for you",
+  title: "Level Up! Happy Birthday ⚡",
+  description: "A dark anime birthday surprise for the bro",
 };
 
 export default function RootLayout({
@@ -33,9 +36,11 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${dancingScript.variable} ${caveat.variable} ${quicksand.variable}`}
+      className={`dark ${chakraPetch.variable} ${kalam.variable} ${spaceGrotesk.variable}`}
     >
-      <body className="font-quicksand antialiased">{children}</body>
+      <body className="bg-[#05070e] text-slate-100 font-quicksand antialiased selection:bg-cyan-500/30 selection:text-cyan-100">
+        {children}
+      </body>
     </html>
   );
 }

@@ -24,50 +24,52 @@ export default function BouquetScreen({
   const [imgError, setImgError] = useState(false);
   const showCustomImage = Boolean(bouquetImageUrl?.trim()) && !imgError;
 
-  // Split notes cleanly into top-row pills and side-flanking pills so they never overlap on mobile
   const topNotes = loveNotes.slice(0, 2);
   const middleNotes = loveNotes.slice(2, 4);
   const bottomNotes = loveNotes.slice(4);
 
   return (
     <div className="relative flex flex-1 min-h-[100dvh] sm:min-h-[calc(100dvh-2rem)] flex-col items-center justify-between overflow-hidden px-5 pt-20 pb-8 text-center">
-      {/* Stylized heart-leaf trees framing the bottom corners */}
+      {/* Stylized dark cyber-crystal branches framing the bottom corners */}
       <svg
         aria-hidden="true"
         viewBox="0 0 120 140"
-        className="pointer-events-none absolute -bottom-2 -left-4 h-36 w-28 opacity-75"
+        className="pointer-events-none absolute -bottom-2 -left-4 h-36 w-28 opacity-65"
       >
-        <path d="M26 140 Q30 98 42 74" stroke="#a16207" strokeWidth="6" fill="none" strokeLinecap="round" />
-        <path d="M36 96 Q52 84 62 76" stroke="#a16207" strokeWidth="4" fill="none" strokeLinecap="round" />
-        {/* Heart leaves */}
-        <path d="M38 66 C38 66 22 54 22 44 C22 37 28 33 34 36 C36 37 37 39 38 41 C39 39 40 37 42 36 C48 33 54 37 54 44 C54 54 38 66 38 66 Z" fill="#fda4af" />
-        <path d="M64 78 C64 78 52 68 52 60 C52 55 56 52 61 54 C62 55 63 56 64 58 C65 56 66 55 67 54 C72 52 76 55 76 60 C76 68 64 78 64 78 Z" fill="#f9a8d4" />
-        <path d="M18 82 C18 82 6 72 6 64 C6 59 10 56 15 58 C16 59 17 60 18 62 C19 60 20 59 21 58 C26 56 30 59 30 64 C30 72 18 82 18 82 Z" fill="#86efac" opacity="0.85" />
+        <path d="M26 140 Q30 98 42 74" stroke="#334155" strokeWidth="6" fill="none" strokeLinecap="round" />
+        <path d="M36 96 Q52 84 62 76" stroke="#475569" strokeWidth="4" fill="none" strokeLinecap="round" />
+        {/* Glowing crystal shards */}
+        <polygon points="38,34 50,50 38,66 26,50" fill={primaryColor} opacity="0.75" />
+        <polygon points="64,52 74,64 64,76 54,64" fill={secondaryColor} opacity="0.75" />
+        <polygon points="18,56 27,67 18,78 9,67" fill="#34d399" opacity="0.65" />
       </svg>
 
       <svg
         aria-hidden="true"
         viewBox="0 0 120 140"
-        className="pointer-events-none absolute -right-4 -bottom-2 h-36 w-28 -scale-x-100 opacity-75"
+        className="pointer-events-none absolute -right-4 -bottom-2 h-36 w-28 -scale-x-100 opacity-65"
       >
-        <path d="M26 140 Q30 98 42 74" stroke="#a16207" strokeWidth="6" fill="none" strokeLinecap="round" />
-        <path d="M36 96 Q52 84 62 76" stroke="#a16207" strokeWidth="4" fill="none" strokeLinecap="round" />
-        <path d="M38 66 C38 66 22 54 22 44 C22 37 28 33 34 36 C36 37 37 39 38 41 C39 39 40 37 42 36 C48 33 54 37 54 44 C54 54 38 66 38 66 Z" fill="#fda4af" />
-        <path d="M64 78 C64 78 52 68 52 60 C52 55 56 52 61 54 C62 55 63 56 64 58 C65 56 66 55 67 54 C72 52 76 55 76 60 C76 68 64 78 64 78 Z" fill="#f9a8d4" />
-        <path d="M18 82 C18 82 6 72 6 64 C6 59 10 56 15 58 C16 59 17 60 18 62 C19 60 20 59 21 58 C26 56 30 59 30 64 C30 72 18 82 18 82 Z" fill="#86efac" opacity="0.85" />
+        <path d="M26 140 Q30 98 42 74" stroke="#334155" strokeWidth="6" fill="none" strokeLinecap="round" />
+        <path d="M36 96 Q52 84 62 76" stroke="#475569" strokeWidth="4" fill="none" strokeLinecap="round" />
+        <polygon points="38,34 50,50 38,66 26,50" fill={primaryColor} opacity="0.75" />
+        <polygon points="64,52 74,64 64,76 54,64" fill={secondaryColor} opacity="0.75" />
+        <polygon points="18,56 27,67 18,78 9,67" fill="#34d399" opacity="0.65" />
       </svg>
 
       {/* Heading */}
       <motion.h1
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
-        className="font-dancing z-10 text-4xl leading-snug sm:text-5xl"
-        style={{ color: primaryColor }}
+        className="font-dancing z-10 text-3xl font-bold leading-snug sm:text-4xl"
+        style={{
+          color: primaryColor,
+          textShadow: `0 0 20px ${primaryColor}40`,
+        }}
       >
-        {heading || "Your Rose Bouquet 🌹"}
+        {heading || "Bro Code & Aura ⚡"}
       </motion.h1>
 
-      {/* Top Love Note Pills */}
+      {/* Top Floating Badge Pills */}
       <div className="z-10 mt-2 flex w-full flex-wrap items-center justify-center gap-2">
         {topNotes.map((note, idx) => (
           <motion.div
@@ -79,14 +81,14 @@ export default function BouquetScreen({
               scale: { delay: 0.2 + idx * 0.16, duration: 0.4 },
               y: { delay: 0.6 + idx * 0.3, duration: 3.2, repeat: Infinity, ease: "easeInOut" },
             }}
-            className="max-w-[47%] rounded-full border border-white/95 bg-white/85 px-3.5 py-1.5 text-xs font-semibold text-rose-700 shadow-sm backdrop-blur-md"
+            className="max-w-[47%] rounded-full border border-cyan-400/35 bg-slate-900/85 px-3.5 py-1.5 text-xs font-semibold text-slate-100 shadow-lg backdrop-blur-md"
           >
             {note.text}
           </motion.div>
         ))}
       </div>
 
-      {/* Center Rose Bouquet + Middle Flanking Pills */}
+      {/* Center Anime Katanas & Crest + Middle Flanking Pills */}
       <div className="relative z-10 my-2 flex w-full flex-col items-center">
         {middleNotes.length > 0 && (
           <div className="mb-1 flex w-full items-center justify-between gap-2">
@@ -100,7 +102,7 @@ export default function BouquetScreen({
                   x: { delay: 0.5 + idx * 0.16, duration: 0.4 },
                   y: { delay: 0.9 + idx * 0.25, duration: 3.6, repeat: Infinity, ease: "easeInOut" },
                 }}
-                className="max-w-[48%] rounded-full border border-white/95 bg-white/85 px-3 py-1.5 text-xs font-semibold text-rose-700 shadow-sm backdrop-blur-md"
+                className="max-w-[48%] rounded-full border border-violet-400/35 bg-slate-900/85 px-3 py-1.5 text-xs font-semibold text-slate-100 shadow-lg backdrop-blur-md"
               >
                 {note.text}
               </motion.div>
@@ -108,7 +110,7 @@ export default function BouquetScreen({
           </div>
         )}
 
-        {/* Rose Bouquet Illustration or Custom Image */}
+        {/* Anime Crossed Katanas & Spirit Crest or Custom Image */}
         <motion.div
           initial={{ opacity: 0, scale: 0.88 }}
           animate={{ opacity: 1, scale: 1 }}
@@ -116,76 +118,105 @@ export default function BouquetScreen({
           className="flex items-center justify-center"
         >
           {showCustomImage ? (
-            <div className="overflow-hidden rounded-3xl border-4 border-white/90 bg-white/70 p-1.5 shadow-xl">
+            <div
+              className="overflow-hidden rounded-3xl border-2 bg-slate-900/80 p-1.5 shadow-2xl"
+              style={{ borderColor: `${primaryColor}70` }}
+            >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={bouquetImageUrl}
-                alt="Your rose bouquet"
+                alt="Bro emblem"
                 onError={() => setImgError(true)}
                 className="h-52 w-52 rounded-2xl object-cover"
               />
             </div>
           ) : (
             <motion.div
-              animate={{ rotate: [-1.5, 1.5, -1.5] }}
-              transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut" }}
+              animate={{ y: [0, -4, 0] }}
+              transition={{ duration: 4.2, repeat: Infinity, ease: "easeInOut" }}
               className="w-56 sm:w-60"
             >
-              <svg viewBox="0 0 240 240" className="h-auto w-full drop-shadow-lg">
-                {/* Kraft / blush wrapping cone */}
-                <polygon points="56,108 184,108 128,224 112,224" fill="#fde68a" opacity="0.88" />
-                <polygon points="64,108 176,108 126,216 114,216" fill="#fff1f2" />
-                <path d="M56 108 Q120 128 184 108 L170 124 Q120 140 70 124 Z" fill="#fbcfe8" />
+              <svg viewBox="0 0 240 240" className="h-auto w-full drop-shadow-[0_12px_24px_rgba(0,0,0,0.8)]">
+                <defs>
+                  <linearGradient id="bladeGrad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stopColor="#f8fafc" />
+                    <stop offset="55%" stopColor="#94a3b8" />
+                    <stop offset="100%" stopColor="#334155" />
+                  </linearGradient>
+                  <linearGradient id="crestGrad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stopColor={primaryColor} />
+                    <stop offset="100%" stopColor={secondaryColor} />
+                  </linearGradient>
+                </defs>
 
-                {/* Green leaves behind roses */}
-                <ellipse cx="64" cy="96" rx="22" ry="11" transform="rotate(-35 64 96)" fill="#4ade80" />
-                <ellipse cx="176" cy="96" rx="22" ry="11" transform="rotate(35 176 96)" fill="#4ade80" />
-                <ellipse cx="90" cy="64" rx="18" ry="10" transform="rotate(-60 90 64)" fill="#22c55e" />
-                <ellipse cx="150" cy="64" rx="18" ry="10" transform="rotate(60 150 64)" fill="#22c55e" />
-                <ellipse cx="120" cy="48" rx="14" ry="20" fill="#4ade80" />
+                {/* Rotating Arcane / Anime Aura Ring */}
+                <motion.circle
+                  cx="120"
+                  cy="120"
+                  r="82"
+                  fill="none"
+                  stroke="url(#crestGrad)"
+                  strokeWidth="2"
+                  strokeDasharray="12 6"
+                  opacity="0.55"
+                  animate={{ rotate: 360 }}
+                  transition={{ duration: 22, repeat: Infinity, ease: "linear" }}
+                  style={{ originX: "120px", originY: "120px" }}
+                />
 
-                {/* Baby's breath tiny white dots */}
-                {[
-                  [56, 76], [72, 52], [104, 42], [136, 42], [168, 54], [184, 78],
-                ].map(([cx, cy], idx) => (
-                  <circle key={idx} cx={cx} cy={cy} r="3.5" fill="#ffffff" />
-                ))}
+                {/* Katana 1 (bottom-left to top-right) */}
+                <g transform="rotate(42 120 120)">
+                  {/* Blade */}
+                  <path d="M116 20 L124 26 L124 156 L116 156 Z" fill="url(#bladeGrad)" />
+                  <line x1="122" y1="28" x2="122" y2="154" stroke={primaryColor} strokeWidth="1.5" opacity="0.85" />
+                  {/* Tsuba guard */}
+                  <rect x="106" y="155" width="28" height="6" rx="2" fill="#facc15" />
+                  {/* Handle */}
+                  <rect x="115" y="161" width="10" height="46" rx="2" fill="#0f172a" stroke={primaryColor} strokeWidth="1.2" />
+                  <path d="M115 170 L125 176 M115 182 L125 188 M115 194 L125 200" stroke={primaryColor} strokeWidth="1.5" />
+                </g>
 
-                {/* Cluster of 5 Lush Red Roses */}
-                {[
-                  { cx: 120, cy: 74, r: 24, c1: "#f43f5e", c2: "#be123c" },
-                  { cx: 88, cy: 92, r: 21, c1: "#fb7185", c2: "#e11d48" },
-                  { cx: 152, cy: 92, r: 21, c1: "#fb7185", c2: "#e11d48" },
-                  { cx: 102, cy: 112, r: 19, c1: "#f43f5e", c2: "#9f1239" },
-                  { cx: 138, cy: 112, r: 19, c1: "#f43f5e", c2: "#9f1239" },
-                ].map((rose, i) => (
-                  <g key={i}>
-                    <circle cx={rose.cx} cy={rose.cy} r={rose.r} fill={rose.c2} />
-                    <circle cx={rose.cx - 2} cy={rose.cy - 2} r={rose.r * 0.78} fill={rose.c1} />
-                    {/* Swirl petals */}
-                    <path
-                      d={`M${rose.cx - 8} ${rose.cy} C${rose.cx - 8} ${rose.cy - 10}, ${rose.cx + 10} ${rose.cy - 10}, ${rose.cx + 8} ${rose.cy + 2} C${rose.cx + 6} ${rose.cy + 10}, ${rose.cx - 5} ${rose.cy + 8}, ${rose.cx - 2} ${rose.cy}`}
-                      fill="none"
-                      stroke="#ffe4e6"
-                      strokeWidth="2.2"
-                      strokeLinecap="round"
-                      opacity="0.75"
-                    />
-                  </g>
-                ))}
+                {/* Katana 2 (bottom-right to top-left) */}
+                <g transform="rotate(-42 120 120)">
+                  <path d="M116 20 L124 26 L124 156 L116 156 Z" fill="url(#bladeGrad)" />
+                  <line x1="118" y1="28" x2="118" y2="154" stroke={secondaryColor} strokeWidth="1.5" opacity="0.85" />
+                  <rect x="106" y="155" width="28" height="6" rx="2" fill="#facc15" />
+                  <rect x="115" y="161" width="10" height="46" rx="2" fill="#0f172a" stroke={secondaryColor} strokeWidth="1.2" />
+                  <path d="M115 170 L125 176 M115 182 L125 188 M115 194 L125 200" stroke={secondaryColor} strokeWidth="1.5" />
+                </g>
 
-                {/* Satin Ribbon Bow */}
-                <path d="M120 172 Q94 156 88 176 Q102 186 120 176 Z" fill={primaryColor} />
-                <path d="M120 172 Q146 156 152 176 Q138 186 120 176 Z" fill={primaryColor} />
-                <path d="M116 176 L104 206 L114 202 L120 178 Z" fill={secondaryColor} />
-                <path d="M124 176 L136 206 L126 202 L120 178 Z" fill={secondaryColor} />
-                <circle cx="120" cy="174" r="6" fill="#be185d" />
+                {/* Center Armored Hexagonal Shield Crest */}
+                <path
+                  d="M120 66 L160 84 L154 134 L120 162 L86 134 L80 84 Z"
+                  fill="#0b1120"
+                  stroke="url(#crestGrad)"
+                  strokeWidth="3.5"
+                  strokeLinejoin="round"
+                />
+                <path
+                  d="M120 76 L150 90 L146 128 L120 150 L94 128 L90 90 Z"
+                  fill="#111827"
+                  stroke={primaryColor}
+                  strokeWidth="1"
+                  opacity="0.45"
+                />
+
+                {/* Glowing Lightning Emblem in Shield */}
+                <path
+                  d="M126 88 L106 116 L120 116 L114 140 L136 110 L122 110 Z"
+                  fill="url(#crestGrad)"
+                />
+
+                {/* Energy Sparks around crest */}
+                <circle cx="62" cy="70" r="3" fill={primaryColor} />
+                <circle cx="178" cy="70" r="3" fill={secondaryColor} />
+                <circle cx="120" cy="36" r="3.5" fill="#facc15" />
               </svg>
             </motion.div>
           )}
         </motion.div>
 
-        {/* Bottom Love Note Pills */}
+        {/* Bottom Badge Pills */}
         {bottomNotes.length > 0 && (
           <div className="mt-1 flex w-full flex-wrap items-center justify-center gap-2">
             {bottomNotes.map((note, idx) => (
@@ -198,7 +229,7 @@ export default function BouquetScreen({
                   scale: { delay: 0.8 + idx * 0.14, duration: 0.4 },
                   y: { delay: 1.2 + idx * 0.2, duration: 3.4, repeat: Infinity, ease: "easeInOut" },
                 }}
-                className="max-w-[47%] rounded-full border border-white/95 bg-white/85 px-3.5 py-1.5 text-xs font-semibold text-rose-700 shadow-sm backdrop-blur-md"
+                className="max-w-[47%] rounded-full border border-cyan-400/35 bg-slate-900/85 px-3.5 py-1.5 text-xs font-semibold text-slate-100 shadow-lg backdrop-blur-md"
               >
                 {note.text}
               </motion.div>
@@ -213,10 +244,10 @@ export default function BouquetScreen({
         whileHover={{ scale: 1.03 }}
         whileTap={{ scale: 0.95 }}
         onClick={onContinue}
-        className="z-10 w-full max-w-[260px] rounded-full px-8 py-3.5 text-base font-bold text-white shadow-lg"
+        className="z-10 w-full max-w-[260px] rounded-full px-8 py-3.5 text-base font-bold text-white shadow-lg [text-shadow:0_1px_2px_rgba(0,0,0,0.45)]"
         style={{
           background: `linear-gradient(135deg, ${primaryColor}, ${secondaryColor})`,
-          boxShadow: `0 10px 24px -6px ${primaryColor}70`,
+          boxShadow: `0 10px 26px -6px ${primaryColor}75`,
         }}
       >
         Continue →

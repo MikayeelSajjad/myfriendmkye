@@ -1,7 +1,23 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-dancing: var(--font-dancing), cursive;
-  --font-caveat: var(--font-caveat), cursive;
-  --font-quicksand: var(--font-quicksand), sans-serif;
+  --font-dancing: var(--font-anime), sans-serif;
+  --font-anime: var(--font-anime), sans-serif;
+  --font-caveat: var(--font-hand), cursive;
+  --font-quicksand: var(--font-sans-main), sans-serif;
+}
+
+/* Subtle custom dark scrollbar for letter card */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.4);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(56, 189, 248, 0.35);
+  border-radius: 9999px;
 }

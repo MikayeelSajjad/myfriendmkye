@@ -42,9 +42,9 @@ export default function AdminPage() {
 
   if (checking) {
     return (
-      <div className="flex min-h-[100dvh] items-center justify-center bg-gradient-to-br from-rose-100 via-pink-50 to-fuchsia-100">
-        <p className="font-dancing text-3xl text-pink-600">
-          Opening Admin Studio…
+      <div className="flex min-h-[100dvh] items-center justify-center bg-[#050711]">
+        <p className="font-dancing text-2xl font-bold tracking-wider text-cyan-400 uppercase">
+          Opening Anime Admin Studio…
         </p>
       </div>
     );

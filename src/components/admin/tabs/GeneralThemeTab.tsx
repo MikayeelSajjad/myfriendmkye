@@ -41,13 +41,13 @@ export default function GeneralThemeTab({
           <TextInput
             value={general.recipientName}
             onValueChange={(v) => updateGeneral("recipientName", v)}
-            placeholder="My Love"
+            placeholder="Bro"
           />
         </FieldGroup>
 
         <FieldGroup
           label="Passcode (4 digits recommended)"
-          hint="Used on Screen 1 to unlock the surprise"
+          hint="Used on Screen 1 to unlock the mission"
         >
           <TextInput
             value={general.passcode}
@@ -65,26 +65,26 @@ export default function GeneralThemeTab({
         <TextInput
           value={general.siteTitle}
           onValueChange={(v) => updateGeneral("siteTitle", v)}
-          placeholder="Happy Birthday 🎂"
+          placeholder="Level Up! Happy Birthday ⚡"
         />
       </FieldGroup>
 
       <div className="grid gap-4 sm:grid-cols-2">
         <ColorField
-          label="Primary Pastel Accent"
+          label="Primary Neon Accent"
           value={general.primaryColor}
           onChange={(v) => updateGeneral("primaryColor", v)}
         />
         <ColorField
-          label="Secondary Pastel Glow"
+          label="Secondary Aura Glow"
           value={general.secondaryColor}
           onChange={(v) => updateGeneral("secondaryColor", v)}
         />
       </div>
 
       <MediaUploadField
-        label="Welcome Illustration (Optional)"
-        hint="Leave empty to show the built-in cute bears & cake illustration."
+        label="Welcome Anime Illustration (Optional)"
+        hint="Leave empty to show the built-in dark anime hero & birthday cake illustration."
         value={general.welcomeImageUrl}
         onChange={(v) => updateGeneral("welcomeImageUrl", v)}
       />
@@ -116,7 +116,7 @@ export default function GeneralThemeTab({
             <TextInput
               value={general.languageLabel}
               onValueChange={(v) => updateGeneral("languageLabel", v)}
-              placeholder="EN"
+              placeholder="JP"
             />
           </FieldGroup>
         )}

@@ -7,14 +7,14 @@ import {
   Camera,
   CheckCircle2,
   ExternalLink,
-  Flower2,
-  Heart,
+  Flame,
   LogOut,
   Palette,
-  PartyPopper,
   RotateCcw,
   Save,
+  ScrollText,
   ShieldCheck,
+  Swords,
   XCircle,
 } from "lucide-react";
 import type { SiteConfig } from "@/lib/types";
@@ -40,10 +40,10 @@ type TabId =
 
 const TABS: { id: TabId; label: string; icon: React.ComponentType<{ className?: string }> }[] = [
   { id: "general", label: "General & Theme", icon: Palette },
-  { id: "balloons", label: "Balloons & Cake", icon: PartyPopper },
-  { id: "bouquet", label: "Rose Bouquet", icon: Flower2 },
-  { id: "polaroids", label: "Sweet Moments", icon: Camera },
-  { id: "letter", label: "Letter & Finale", icon: Heart },
+  { id: "balloons", label: "Orbs & Cake", icon: Flame },
+  { id: "bouquet", label: "Bro Crest & Notes", icon: Swords },
+  { id: "polaroids", label: "Arc Highlights", icon: Camera },
+  { id: "letter", label: "Scroll & Finale", icon: ScrollText },
   { id: "security", label: "Security & DB", icon: ShieldCheck },
 ];
 
@@ -189,26 +189,26 @@ export default function AdminDashboard({
   };
 
   return (
-    <div className="min-h-[100dvh] bg-gradient-to-br from-rose-50 via-pink-50/70 to-fuchsia-50 pb-14">
+    <div className="min-h-[100dvh] bg-gradient-to-br from-[#04060d] via-[#090e1c] to-[#070914] pb-14 text-slate-100">
       {/* Sticky Header */}
-      <header className="sticky top-0 z-30 border-b border-rose-200/70 bg-white/85 backdrop-blur-lg">
+      <header className="sticky top-0 z-30 border-b border-slate-800 bg-slate-950/85 backdrop-blur-lg">
         <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
           <div className="flex items-center gap-3">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-pink-500 to-rose-500 text-base text-white shadow-sm">
-              🎂
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-cyan-500 to-violet-600 text-base text-white shadow-md shadow-cyan-500/25">
+              ⚡
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h1 className="font-dancing text-2xl font-bold text-pink-600">
-                  Birthday Admin
+                <h1 className="font-dancing text-xl font-bold tracking-wide text-cyan-400 uppercase">
+                  Anime Birthday Admin
                 </h1>
                 {hasUnsavedChanges && (
-                  <span className="rounded-full bg-amber-100 px-2.5 py-0.5 text-[11px] font-bold text-amber-800">
+                  <span className="rounded-full bg-amber-500/20 px-2.5 py-0.5 text-[11px] font-bold text-amber-300 border border-amber-500/30">
                     Unsaved changes
                   </span>
                 )}
               </div>
-              <p className="text-[11px] font-medium text-rose-400">
+              <p className="text-[11px] font-medium text-slate-400">
                 DB: {dbMode === "turso" ? "Turso Cloud" : "Local SQLite"}
               </p>
             </div>
@@ -221,8 +221,8 @@ export default function AdminDashboard({
               disabled={saving || !config}
               className={`inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-bold text-white shadow-sm transition disabled:opacity-50 ${
                 hasUnsavedChanges
-                  ? "bg-gradient-to-r from-pink-500 to-rose-500 shadow-pink-300/70 hover:opacity-95"
-                  : "bg-pink-500 hover:bg-pink-600"
+                  ? "bg-gradient-to-r from-cyan-500 to-violet-600 shadow-cyan-500/30 hover:opacity-95"
+                  : "bg-cyan-600 hover:bg-cyan-500"
               }`}
             >
               <Save className="h-3.5 w-3.5" />
@@ -233,9 +233,9 @@ export default function AdminDashboard({
               href="/"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-xl border border-rose-200 bg-white px-3.5 py-2 text-xs font-bold text-rose-700 transition hover:bg-rose-50"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-900 px-3.5 py-2 text-xs font-bold text-slate-200 transition hover:border-cyan-400/50 hover:bg-slate-800"
             >
-              <ExternalLink className="h-3.5 w-3.5 text-pink-500" />
+              <ExternalLink className="h-3.5 w-3.5 text-cyan-400" />
               <span>Preview Live Site</span>
             </a>
 
@@ -243,7 +243,7 @@ export default function AdminDashboard({
               type="button"
               onClick={() => setShowResetModal(true)}
               disabled={!config}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-rose-200 bg-white px-3 py-2 text-xs font-semibold text-rose-600 transition hover:bg-rose-50 disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs font-semibold text-slate-300 transition hover:bg-slate-800 disabled:opacity-50"
             >
               <RotateCcw className="h-3.5 w-3.5" />
               <span className="hidden sm:inline">Reset to Defaults</span>
@@ -253,7 +253,7 @@ export default function AdminDashboard({
             <button
               type="button"
               onClick={handleLogoutClick}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-rose-200 bg-rose-50/70 px-3 py-2 text-xs font-semibold text-rose-700 transition hover:bg-rose-100"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs font-semibold text-slate-300 transition hover:border-rose-500/50 hover:text-rose-300"
             >
               <LogOut className="h-3.5 w-3.5" />
               <span>Logout</span>
@@ -264,7 +264,7 @@ export default function AdminDashboard({
         {/* Tab Bar */}
         <nav
           aria-label="Admin sections"
-          className="mx-auto flex max-w-5xl gap-1 overflow-x-auto px-4 pb-2.5 sm:px-6"
+          className="mx-auto flex max-w-5xl gap-1.5 overflow-x-auto px-4 pb-2.5 sm:px-6"
         >
           {TABS.map((tab) => {
             const Icon = tab.icon;
@@ -276,8 +276,8 @@ export default function AdminDashboard({
                 onClick={() => setActiveTab(tab.id)}
                 className={`inline-flex shrink-0 items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold transition ${
                   active
-                    ? "bg-pink-500 text-white shadow-sm shadow-pink-200"
-                    : "bg-white/70 text-rose-700 hover:bg-rose-100/70"
+                    ? "bg-gradient-to-r from-cyan-500 to-violet-600 text-white shadow-md shadow-cyan-500/20"
+                    : "bg-slate-900/80 text-slate-300 border border-slate-800 hover:border-slate-700 hover:bg-slate-800"
                 }`}
               >
                 <Icon className="h-3.5 w-3.5" />
@@ -291,21 +291,21 @@ export default function AdminDashboard({
       {/* Main Content */}
       <main className="mx-auto mt-6 max-w-5xl px-4 sm:px-6">
         {loading && (
-          <div className="rounded-3xl border border-white bg-white/80 p-10 text-center text-sm font-medium text-rose-500 shadow-sm">
+          <div className="rounded-3xl border border-slate-800 bg-slate-900/80 p-10 text-center text-sm font-medium text-slate-400 shadow-lg">
             Loading configuration…
           </div>
         )}
 
         {!loading && loadError && (
-          <div className="space-y-3 rounded-3xl border border-red-200 bg-white p-8 text-center shadow-sm">
-            <p className="text-sm font-semibold text-red-600">{loadError}</p>
+          <div className="space-y-3 rounded-3xl border border-rose-500/40 bg-slate-900/90 p-8 text-center shadow-lg">
+            <p className="text-sm font-semibold text-rose-400">{loadError}</p>
             <button
               type="button"
               onClick={() => {
                 setLoading(true);
                 setReloadToken((t) => t + 1);
               }}
-              className="rounded-xl bg-pink-500 px-5 py-2 text-xs font-bold text-white"
+              className="rounded-xl bg-cyan-500 px-5 py-2 text-xs font-bold text-slate-950"
             >
               Retry
             </button>
@@ -313,7 +313,7 @@ export default function AdminDashboard({
         )}
 
         {!loading && !loadError && config && (
-          <div className="rounded-3xl border border-white/90 bg-white/90 p-5 shadow-xl shadow-pink-100/60 backdrop-blur-md sm:p-7">
+          <div className="rounded-3xl border border-slate-800 bg-slate-900/85 p-5 shadow-2xl shadow-black/50 backdrop-blur-md sm:p-7">
             {activeTab === "general" && (
               <GeneralThemeTab config={config} onChange={setConfig} />
             )}
@@ -351,14 +351,14 @@ export default function AdminDashboard({
             exit={{ opacity: 0, y: 12, scale: 0.95 }}
             className={`fixed right-5 bottom-5 z-50 flex items-center gap-2.5 rounded-2xl border px-4 py-3 text-xs font-bold shadow-xl backdrop-blur-md ${
               toast.type === "success"
-                ? "border-emerald-200 bg-emerald-50/95 text-emerald-800"
-                : "border-red-200 bg-red-50/95 text-red-800"
+                ? "border-emerald-500/40 bg-emerald-950/90 text-emerald-200"
+                : "border-rose-500/40 bg-rose-950/90 text-rose-200"
             }`}
           >
             {toast.type === "success" ? (
-              <CheckCircle2 className="h-4 w-4 text-emerald-600" />
+              <CheckCircle2 className="h-4 w-4 text-emerald-400" />
             ) : (
-              <XCircle className="h-4 w-4 text-red-600" />
+              <XCircle className="h-4 w-4 text-rose-400" />
             )}
             <span>{toast.message}</span>
           </motion.div>
@@ -372,24 +372,24 @@ export default function AdminDashboard({
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-rose-950/40 px-4 backdrop-blur-xs"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 px-4 backdrop-blur-xs"
           >
             <motion.div
               initial={{ scale: 0.94, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.94, opacity: 0 }}
-              className="w-full max-w-sm space-y-4 rounded-3xl border border-white bg-white p-6 shadow-2xl"
+              className="w-full max-w-sm space-y-4 rounded-3xl border border-slate-700 bg-slate-900 p-6 shadow-2xl"
             >
               <div className="flex items-center gap-3">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-amber-100 text-amber-600">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-amber-500/20 text-amber-400">
                   <AlertTriangle className="h-5 w-5" />
                 </div>
                 <div>
-                  <h3 className="text-base font-bold text-rose-950">
+                  <h3 className="text-base font-bold text-slate-100">
                     Reset to Defaults?
                   </h3>
-                  <p className="text-xs text-rose-500">
-                    This overwrites your saved customizations with the original starter template.
+                  <p className="text-xs text-slate-400">
+                    This overwrites your saved customizations with the dark anime starter template.
                   </p>
                 </div>
               </div>
@@ -399,7 +399,7 @@ export default function AdminDashboard({
                   type="button"
                   onClick={() => setShowResetModal(false)}
                   disabled={resetting}
-                  className="rounded-xl border border-rose-200 bg-white px-4 py-2 text-xs font-bold text-rose-700 hover:bg-rose-50"
+                  className="rounded-xl border border-slate-700 bg-slate-800 px-4 py-2 text-xs font-bold text-slate-200 hover:bg-slate-700"
                 >
                   Cancel
                 </button>
@@ -407,7 +407,7 @@ export default function AdminDashboard({
                   type="button"
                   onClick={handleResetConfirm}
                   disabled={resetting}
-                  className="rounded-xl bg-red-500 px-4 py-2 text-xs font-bold text-white shadow-sm hover:bg-red-600 disabled:opacity-50"
+                  className="rounded-xl bg-rose-600 px-4 py-2 text-xs font-bold text-white shadow-sm hover:bg-rose-500 disabled:opacity-50"
                 >
                   {resetting ? "Resetting…" : "Yes, Reset"}
                 </button>
