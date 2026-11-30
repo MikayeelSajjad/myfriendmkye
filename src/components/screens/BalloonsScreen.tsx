@@ -238,14 +238,14 @@ export default function BalloonsScreen({
                     initial={{ scale: 0.4, opacity: 0, rotate: -6 }}
                     animate={{ scale: 1, opacity: 1, rotate: 0 }}
                     transition={{ type: "spring", stiffness: 280, damping: 16 }}
-                    className="flex flex-col items-center justify-center rounded-2xl border bg-slate-900/85 px-5 py-4 shadow-lg backdrop-blur-md"
+                    className="flex w-full max-w-full flex-col items-center justify-center rounded-2xl border bg-slate-900/85 px-2.5 py-3.5 shadow-lg backdrop-blur-md"
                     style={{
                       borderColor: `${b.core}85`,
                       boxShadow: `0 0 22px -6px ${b.core}80`,
                     }}
                   >
                     <span
-                      className="font-dancing text-2xl font-bold sm:text-3xl"
+                      className="font-dancing max-w-full break-words text-lg font-bold sm:text-xl"
                       style={{ color: b.highlight }}
                     >
                       {word}
