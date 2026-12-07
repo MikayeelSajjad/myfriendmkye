@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 import { defaultConfig } from "@/lib/defaultConfig";
 import type { SiteConfig } from "@/lib/types";
 import DreamyBackground from "./DreamyBackground";
+import ThreeAnimeScene from "./ThreeAnimeScene";
 import TopBar from "./TopBar";
 import PasscodeScreen from "./screens/PasscodeScreen";
 import WelcomeScreen from "./screens/WelcomeScreen";
@@ -18,18 +19,21 @@ import FinaleScreen from "./screens/FinaleScreen";
 const SCREEN_VARIANTS = {
   enter: (direction: number) => ({
     opacity: 0,
-    x: direction >= 0 ? 32 : -32,
-    scale: 0.98,
+    x: direction >= 0 ? 44 : -44,
+    rotateY: direction >= 0 ? 16 : -16,
+    scale: 0.93,
   }),
   center: {
     opacity: 1,
     x: 0,
+    rotateY: 0,
     scale: 1,
   },
   exit: (direction: number) => ({
     opacity: 0,
-    x: direction >= 0 ? -32 : 32,
-    scale: 0.98,
+    x: direction >= 0 ? -44 : 44,
+    rotateY: direction >= 0 ? -16 : 16,
+    scale: 0.93,
   }),
 };
 
@@ -115,7 +119,6 @@ export default function BirthdayApp() {
         .play()
         .then(() => setIsMusicPlaying(true))
         .catch(() => {
-          // Autoplay blocked or invalid URL — fail gracefully
           setIsMusicPlaying(false);
         });
     }
@@ -131,7 +134,6 @@ export default function BirthdayApp() {
     hasInteractedRef.current = true;
 
     if (!bgMusicUrl) {
-      // Graceful fallback when no track URL is configured
       setIsMusicPlaying((prev) => !prev);
       return;
     }
@@ -187,11 +189,11 @@ export default function BirthdayApp() {
         } as React.CSSProperties
       }
     >
-      {/* Mobile-first container: edge-to-edge on mobile, glowing dark anime frame on desktop */}
+      {/* Mobile-first container: edge-to-edge on mobile, 3D glowing dark anime frame on desktop */}
       <main
-        className="relative mx-auto flex min-h-[100dvh] w-full max-w-[430px] flex-col overflow-hidden bg-[#070a14] sm:min-h-[calc(100dvh-2rem)] sm:rounded-[34px] sm:border sm:border-slate-700/60"
+        className="perspective-1200 relative mx-auto flex min-h-[100dvh] w-full max-w-[430px] flex-col overflow-hidden bg-[#060913] sm:min-h-[calc(100dvh-2rem)] sm:rounded-[34px] sm:border sm:border-slate-700/60"
         style={{
-          boxShadow: `0 24px 80px -14px ${primaryColor}35, 0 0 36px -12px ${secondaryColor}30, 0 0 0 1px rgba(148,163,184,0.16)`,
+          boxShadow: `0 24px 80px -14px ${primaryColor}38, 0 0 40px -12px ${secondaryColor}35, 0 0 0 1px rgba(148,163,184,0.16)`,
         }}
       >
         <DreamyBackground
@@ -199,12 +201,21 @@ export default function BirthdayApp() {
           secondaryColor={secondaryColor}
         />
 
+        <ThreeAnimeScene
+          primaryColor={primaryColor}
+          secondaryColor={secondaryColor}
+          currentScreen={screen}
+        />
+
         {loading && (
           <div className="relative z-10 flex flex-1 flex-col items-center justify-center px-6 text-center">
             <motion.div
-              animate={{ scale: [1, 1.18, 1], rotate: [0, 6, -6, 0] }}
-              transition={{ duration: 1.4, repeat: Infinity }}
-              className="mb-4 text-5xl drop-shadow-[0_0_16px_rgba(56,189,248,0.75)]"
+              animate={{
+                scale: [1, 1.2, 1],
+                rotateY: [0, 360],
+              }}
+              transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
+              className="mb-4 text-5xl drop-shadow-[0_0_18px_rgba(56,189,248,0.85)]"
             >
               ⚡
             </motion.div>
@@ -212,7 +223,7 @@ export default function BirthdayApp() {
               className="font-dancing text-2xl font-bold tracking-wider uppercase"
               style={{ color: primaryColor }}
             >
-              Powering up surprise…
+              Powering up 3D stage…
             </p>
           </div>
         )}
@@ -252,6 +263,7 @@ export default function BirthdayApp() {
               showLanguagePill={config.general.showLanguagePill}
               languageLabel={config.general.languageLabel}
               primaryColor={primaryColor}
+              secondaryColor={secondaryColor}
             />
 
             <motion.div
@@ -260,7 +272,8 @@ export default function BirthdayApp() {
               variants={SCREEN_VARIANTS}
               initial="enter"
               animate="center"
-              transition={{ duration: 0.34, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
+              style={{ transformStyle: "preserve-3d" }}
               className="relative z-10 flex flex-1 flex-col"
             >
               {screen === 1 && (

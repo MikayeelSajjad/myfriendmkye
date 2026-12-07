@@ -81,8 +81,8 @@ export default function BalloonsScreen({
     const y = (rect.top + rect.height / 2) / window.innerHeight;
 
     confetti({
-      particleCount: 32,
-      spread: 60,
+      particleCount: 34,
+      spread: 64,
       startVelocity: 26,
       origin: { x, y },
       colors: [
@@ -95,7 +95,7 @@ export default function BalloonsScreen({
   };
 
   return (
-    <div className="relative flex flex-1 min-h-[100dvh] sm:min-h-[calc(100dvh-2rem)] flex-col items-center justify-between px-6 pt-20 pb-10 text-center">
+    <div className="relative flex flex-1 min-h-[100dvh] sm:min-h-[calc(100dvh-2rem)] flex-col items-center justify-between px-6 pt-20 pb-8 text-center">
       {/* Header + Progress Badge */}
       <div className="w-full space-y-2">
         <div className="flex justify-end">
@@ -121,12 +121,12 @@ export default function BalloonsScreen({
         <p className="text-sm font-medium text-slate-400">
           {allPopped
             ? "Full power unlocked 🔥"
-            : "Tap each spirit orb to reveal a hidden word"}
+            : "Tap each 3D spirit orb to reveal a hidden word"}
         </p>
       </div>
 
-      {/* 4 Anime Energy Orbs / Balloons Grid */}
-      <div className="my-4 grid w-full max-w-[340px] grid-cols-2 gap-x-4 gap-y-5">
+      {/* 4 3D Anime Energy Orbs Grid */}
+      <div className="perspective-1000 my-3 grid w-full max-w-[340px] grid-cols-2 gap-x-4 gap-y-5">
         {ORB_STYLES.map((b, idx) => {
           const isPopped = popped[idx];
           const word = words[idx] || "";
@@ -134,7 +134,7 @@ export default function BalloonsScreen({
           return (
             <div
               key={b.id}
-              className="relative flex h-44 flex-col items-center justify-center"
+              className="preserve-3d relative flex h-44 flex-col items-center justify-center"
             >
               <AnimatePresence mode="wait">
                 {!isPopped ? (
@@ -143,105 +143,105 @@ export default function BalloonsScreen({
                     type="button"
                     aria-label={`Burst ${b.label}`}
                     onClick={(e) => handlePop(idx, e)}
-                    animate={{
-                      y: b.yFloat,
-                      x: b.xFloat,
-                    }}
-                    transition={{
-                      duration: b.duration,
-                      repeat: Infinity,
-                      ease: "easeInOut",
-                    }}
-                    whileHover={{ scale: 1.08 }}
-                    whileTap={{ scale: 1.18 }}
+                    whileHover={{ scale: 1.06 }}
+                    whileTap={{ scale: 1.14 }}
                     exit={{
                       scale: [1, 1.4, 0],
+                      rotateY: 120,
                       opacity: [1, 0.85, 0],
                       transition: { duration: 0.28 },
                     }}
-                    className="group relative flex cursor-pointer flex-col items-center focus:outline-none"
+                    className="preserve-3d group relative flex h-42 w-32 cursor-pointer flex-col items-center justify-center focus:outline-none"
                   >
-                    <svg
-                      viewBox="0 0 110 155"
-                      className="h-40 w-28 transition-transform"
-                      style={{
-                        filter: `drop-shadow(0 0 14px ${b.core}65)`,
+                    <motion.div
+                      animate={{
+                        y: b.yFloat,
+                        x: b.xFloat,
+                        rotateY: [0, 10, -10, 0],
                       }}
+                      transition={{
+                        duration: b.duration,
+                        repeat: Infinity,
+                        ease: "easeInOut",
+                      }}
+                      className="preserve-3d pointer-events-none relative flex flex-col items-center"
                     >
-                      <defs>
-                        <radialGradient
-                          id={`orbGrad-${b.id}`}
-                          cx="35%"
-                          cy="30%"
-                          r="68%"
-                        >
-                          <stop offset="0%" stopColor={b.highlight} />
-                          <stop offset="50%" stopColor={b.core} />
-                          <stop offset="100%" stopColor={b.shade} />
-                        </radialGradient>
-                      </defs>
-
-                      {/* Orbital Energy Ring */}
-                      <ellipse
-                        cx="55"
-                        cy="60"
-                        rx="50"
-                        ry="16"
-                        transform="rotate(-18 55 60)"
-                        fill="none"
-                        stroke={b.highlight}
-                        strokeWidth="1.6"
-                        strokeDasharray="6 4"
-                        opacity="0.65"
+                      {/* 3D Gyroscopic CSS Ring orbiting the orb */}
+                      <motion.div
+                        aria-hidden="true"
+                        animate={{ rotateZ: 360 }}
+                        transition={{ duration: 4.5 + idx * 0.5, repeat: Infinity, ease: "linear" }}
+                        className="pointer-events-none absolute top-4 h-28 w-28 rounded-full border-2 border-dashed opacity-65"
+                        style={{
+                          borderColor: b.highlight,
+                          transform: "rotateX(68deg) rotateY(-14deg)",
+                          boxShadow: `0 0 14px ${b.core}70`,
+                        }}
                       />
 
-                      {/* Spirit Balloon / Orb Body */}
-                      <path
-                        d="M55 10 C82 10 96 31 96 57 C96 85 74 106 55 112 C36 106 14 85 14 57 C14 31 28 10 55 10 Z"
-                        fill={`url(#orbGrad-${b.id})`}
-                      />
-                      {/* Anime Core Emblem inside orb */}
-                      <path
-                        d="M55 42 L59 54 L71 58 L59 62 L55 74 L51 62 L39 58 L51 54 Z"
-                        fill="#ffffff"
-                        opacity="0.7"
-                      />
-                      {/* Sharp Specular Highlight */}
-                      <ellipse
-                        cx="36"
-                        cy="36"
-                        rx="10"
-                        ry="16"
-                        transform="rotate(-22 36 36)"
-                        fill="white"
-                        opacity="0.55"
-                      />
-                      {/* Knot */}
-                      <polygon
-                        points="50,111 60,111 55,118"
-                        fill={b.shade}
-                      />
-                      {/* Energy tether */}
-                      <path
-                        d="M55 118 Q44 128 57 136 Q67 143 52 152"
-                        fill="none"
-                        stroke={b.core}
-                        strokeWidth="2.3"
-                        strokeLinecap="round"
-                        opacity="0.85"
-                      />
-                    </svg>
+                      <svg
+                        viewBox="0 0 110 155"
+                        className="pointer-events-none h-40 w-28 transition-transform"
+                        style={{
+                          filter: `drop-shadow(0 0 16px ${b.core}75)`,
+                        }}
+                      >
+                        <defs>
+                          <radialGradient
+                            id={`orbGrad-${b.id}`}
+                            cx="34%"
+                            cy="28%"
+                            r="68%"
+                          >
+                            <stop offset="0%" stopColor={b.highlight} />
+                            <stop offset="48%" stopColor={b.core} />
+                            <stop offset="100%" stopColor={b.shade} />
+                          </radialGradient>
+                        </defs>
+
+                        <path
+                          d="M55 10 C82 10 96 31 96 57 C96 85 74 106 55 112 C36 106 14 85 14 57 C14 31 28 10 55 10 Z"
+                          fill={`url(#orbGrad-${b.id})`}
+                        />
+                        <path
+                          d="M55 42 L59 54 L71 58 L59 62 L55 74 L51 62 L39 58 L51 54 Z"
+                          fill="#ffffff"
+                          opacity="0.78"
+                        />
+                        <ellipse
+                          cx="36"
+                          cy="36"
+                          rx="10"
+                          ry="16"
+                          transform="rotate(-22 36 36)"
+                          fill="white"
+                          opacity="0.58"
+                        />
+                        <polygon
+                          points="50,111 60,111 55,118"
+                          fill={b.shade}
+                        />
+                        <path
+                          d="M55 118 Q44 128 57 136 Q67 143 52 152"
+                          fill="none"
+                          stroke={b.core}
+                          strokeWidth="2.3"
+                          strokeLinecap="round"
+                          opacity="0.85"
+                        />
+                      </svg>
+                    </motion.div>
                   </motion.button>
                 ) : (
                   <motion.div
                     key="revealed-word"
-                    initial={{ scale: 0.4, opacity: 0, rotate: -6 }}
-                    animate={{ scale: 1, opacity: 1, rotate: 0 }}
-                    transition={{ type: "spring", stiffness: 280, damping: 16 }}
-                    className="flex w-full max-w-full flex-col items-center justify-center rounded-2xl border bg-slate-900/85 px-2.5 py-3.5 shadow-lg backdrop-blur-md"
+                    initial={{ scale: 0.45, opacity: 0, rotateY: 180 }}
+                    animate={{ scale: 1, opacity: 1, rotateY: 0 }}
+                    transition={{ type: "spring", stiffness: 250, damping: 16 }}
+                    className="holo-sheen relative flex w-full max-w-full flex-col items-center justify-center overflow-hidden rounded-2xl border bg-slate-900/90 px-2.5 py-3.5 shadow-xl backdrop-blur-md"
                     style={{
-                      borderColor: `${b.core}85`,
-                      boxShadow: `0 0 22px -6px ${b.core}80`,
+                      borderColor: `${b.core}95`,
+                      boxShadow: `0 6px 0 rgba(2,6,23,0.9), 0 0 24px -4px ${b.core}85`,
                     }}
                   >
                     <span
@@ -263,14 +263,17 @@ export default function BalloonsScreen({
         <AnimatePresence>
           {allPopped && (
             <motion.div
-              initial={{ opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
+              initial={{ opacity: 0, y: 18, rotateX: -14 }}
+              animate={{ opacity: 1, y: 0, rotateX: 0 }}
               transition={{ duration: 0.45 }}
               className="w-full space-y-4"
             >
               <div
-                className="rounded-2xl border bg-slate-900/85 px-5 py-3 shadow-lg backdrop-blur-md"
-                style={{ borderColor: `${primaryColor}50` }}
+                className="rounded-2xl border bg-slate-900/90 px-5 py-3 shadow-xl backdrop-blur-md"
+                style={{
+                  borderColor: `${primaryColor}55`,
+                  boxShadow: `0 12px 26px -10px ${primaryColor}45`,
+                }}
               >
                 <p
                   className="font-dancing text-xl font-bold sm:text-2xl"
@@ -283,12 +286,12 @@ export default function BalloonsScreen({
               <motion.button
                 type="button"
                 whileHover={{ scale: 1.03 }}
-                whileTap={{ scale: 0.95 }}
+                whileTap={{ scale: 0.95, y: 3 }}
                 onClick={onContinue}
-                className="w-full max-w-[260px] rounded-full px-8 py-3.5 text-base font-bold text-white shadow-lg [text-shadow:0_1px_2px_rgba(0,0,0,0.45)]"
+                className="w-full max-w-[260px] rounded-full px-8 py-3.5 text-base font-bold text-white [text-shadow:0_1px_2px_rgba(0,0,0,0.45)]"
                 style={{
                   background: `linear-gradient(135deg, ${primaryColor}, ${secondaryColor})`,
-                  boxShadow: `0 10px 26px -6px ${primaryColor}75`,
+                  boxShadow: `0 6px 0 rgba(15, 23, 42, 0.9), 0 12px 28px -6px ${primaryColor}80`,
                 }}
               >
                 Continue →
